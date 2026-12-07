@@ -227,6 +227,18 @@ font-weight:800;
 
 }
 
+.number.is-offline{
+  font-size:1.05rem;
+  letter-spacing:.08em;
+  color:#ff8585;
+}
+
+.dot.is-offline{
+  background:#ff6262;
+  box-shadow:0 0 10px #ff6262, 0 0 20px #ff6262;
+  animation:none;
+}
+
 .dot{
 
 width:12px;
@@ -567,7 +579,7 @@ class="number">
 id="online"
 class="number">
 
-42,918
+62,418
 
 </div>
 
@@ -715,175 +727,72 @@ class="meme">
 <script>
 
 // =========================
-// STORAGE
+// COMMUNITY STATISTICS
 // =========================
+// Hosted website: simulated statistics update automatically.
+// Downloaded/local HTML (file://): all four values remain fixed,
+// even when the device itself has an internet connection.
+const isHosted = ['http:', 'https:'].includes(window.location.protocol);
+const statElements = {
+  members: document.getElementById('members'),
+  online: document.getElementById('online'),
+  peak: document.getElementById('peak'),
+  visitors: document.getElementById('visitors')
+};
+let members = 947283;
+let online = 62418;
+let peakToday = 68214;
+let visitors = 12847;
+const formatNumber = value => value.toLocaleString('en-US');
+
+function renderStats(){
+  statElements.members.textContent = formatNumber(members);
+  statElements.online.textContent = formatNumber(online);
+  statElements.peak.textContent = formatNumber(peakToday);
+  statElements.visitors.textContent = formatNumber(visitors);
+}
+
+function randomOnlineChange(){
+  // Hosted-only simulation: choose a fresh direction and amount each time.
+  // Most changes are modest; occasional jumps can reach tens of thousands.
+  const largeChange = Math.random() < 0.25;
+  const amount = largeChange
+    ? 10000 + Math.floor(Math.random() * 40001)  // 10,000–50,000
+    : 500 + Math.floor(Math.random() * 9501);    // 500–10,000
+  const direction = Math.random() < 0.5 ? -1 : 1;
+  let nextOnline = online + direction * amount;
+
+  // Keep within the intended 10,000–500,000 range and reverse at edges.
+  if (nextOnline < 10000 || nextOnline > 500000) {
+    nextOnline = online - direction * amount;
+  }
+  online = Math.max(10000, Math.min(500000, nextOnline));
+
+  if (online > peakToday) peakToday = online;
+  renderStats();
+
+  // Wait a newly randomized amount of time before the next change.
+  scheduleNextOnlineChange();
+}
+
+function scheduleNextOnlineChange(){
+  // Random interval: 2.5–18 seconds, not a fixed 5-second cadence.
+  const delay = 2500 + Math.floor(Math.random() * 15501);
+  setTimeout(randomOnlineChange, delay);
+}
+
+// Render the fixed starting values in every case.
+renderStats();
+
+// Only hosted pages run the simulated counters. A downloaded file opened
+// directly (file://) keeps all four values completely unchanged.
+if (isHosted) {
+  scheduleNextOnlineChange();
+  setInterval(() => { members += Math.floor(Math.random() * 3); renderStats(); }, 12000);
+  setInterval(() => { visitors += Math.floor(Math.random() * 8); renderStats(); }, 6000);
+}
 
 let joinCount = 0;
-
-let peakToday =
-parseInt(
-localStorage.getItem('peakToday')
-) || 58214;
-
-let members =
-parseInt(
-localStorage.getItem('members')
-) || 947283;
-
-let visitors =
-parseInt(
-localStorage.getItem('visitors')
-) || 12847;
-
-// LOAD DATA
-
-document
-.getElementById('members')
-.innerText =
-members.toLocaleString('en-US');
-
-document
-.getElementById('visitors')
-.innerText =
-visitors.toLocaleString('en-US');
-
-document
-.getElementById('peak')
-.innerText =
-peakToday.toLocaleString('en-US');
-
-// =========================
-// ONLINE SYSTEM
-// =========================
-
-function getRealisticOnline(){
-
-const hour =
-new Date().getHours();
-
-if(hour >= 0 && hour < 5){
-
-return 36000 +
-Math.floor(Math.random()*4000);
-
-}
-
-if(hour >= 5 && hour < 10){
-
-return 42000 +
-Math.floor(Math.random()*5000);
-
-}
-
-if(hour >= 10 && hour < 15){
-
-return 50000 +
-Math.floor(Math.random()*6000);
-
-}
-
-if(hour >= 15 && hour < 19){
-
-return 47000 +
-Math.floor(Math.random()*5000);
-
-}
-
-return 55000 +
-Math.floor(Math.random()*7000);
-
-}
-
-let online =
-getRealisticOnline();
-
-document
-.getElementById('online')
-.innerText =
-online.toLocaleString('en-US');
-
-// =========================
-// ONLINE UPDATE
-// =========================
-
-setInterval(()=>{
-
-online +=
-Math.floor(Math.random()*400)-200;
-
-online = Math.max(
-30000,
-online
-);
-
-document
-.getElementById('online')
-.innerText =
-online.toLocaleString('en-US');
-
-if(online > peakToday){
-
-peakToday =
-online +
-Math.floor(Math.random()*2500);
-
-localStorage.setItem(
-'peakToday',
-peakToday
-);
-
-showRecord();
-
-}
-
-document
-.getElementById('peak')
-.innerText =
-peakToday.toLocaleString('en-US');
-
-},5000);
-
-// =========================
-// MEMBERS UPDATE
-// =========================
-
-setInterval(()=>{
-
-members +=
-Math.floor(Math.random()*3);
-
-document
-.getElementById('members')
-.innerText =
-members.toLocaleString('en-US');
-
-localStorage.setItem(
-'members',
-members
-);
-
-},12000);
-
-// =========================
-// VISITORS UPDATE
-// =========================
-
-setInterval(()=>{
-
-visitors +=
-Math.floor(Math.random()*8);
-
-document
-.getElementById('visitors')
-.innerText =
-visitors.toLocaleString('en-US');
-
-localStorage.setItem(
-'visitors',
-visitors
-);
-
-},6000);
 
 // =========================
 // COMMUNITY STATUS
