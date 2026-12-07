@@ -463,6 +463,7 @@ color:#ffd36a;
   -webkit-backdrop-filter:blur(24px) saturate(1.5);
   backdrop-filter:blur(24px) saturate(1.5);
   z-index:10000;
+  pointer-events:none;
   opacity:0;
   pointer-events:none;
   transform:translate(-50%,-145%);
@@ -1009,6 +1010,9 @@ updateStatus();
 // MODAL
 // =========================
 
+let joinCount = 0;
+
+
 function openModal(){
 
 joinCount++;
@@ -1088,25 +1092,27 @@ Math.random()*memes.length
 // ONE-TIME iPHONE-STYLE TOAST
 // Appears 21 seconds after opening and stays visible for about 13 seconds.
 // The browser remembers that it has already appeared, so it will not repeat.
-(function setupOneTimeToast() {
+(function setupOfflineOnlyToast() {
   const toast = document.getElementById('downloadToast');
-  const shownKey = 'hpyGhandhisOneTimeToastShownV1';
+  const shownKey = 'hpyGhandhisOfflineToastShownV2';
   if (!toast) return;
 
-  let alreadyShown = false;
-  try {
-    alreadyShown = localStorage.getItem(shownKey) === 'yes';
-  } catch (_) {
+  let offlineToastTimer = null;
+  let hideToastTimer = null;
+
+  function hasAlreadyShown() {
     try {
-      alreadyShown = sessionStorage.getItem(shownKey) === 'yes';
-    } catch (_) {}
+      return localStorage.getItem(shownKey) === 'yes';
+    } catch (_) {
+      try {
+        return sessionStorage.getItem(shownKey) === 'yes';
+      } catch (_) {
+        return false;
+      }
+    }
   }
 
-  if (alreadyShown) return;
-
-  window.setTimeout(() => {
-    toast.classList.add('show');
-
+  function markAsShown() {
     try {
       localStorage.setItem(shownKey, 'yes');
     } catch (_) {
@@ -1114,11 +1120,59 @@ Math.random()*memes.length
         sessionStorage.setItem(shownKey, 'yes');
       } catch (_) {}
     }
+  }
 
-    window.setTimeout(() => {
-      toast.classList.remove('show');
-    }, 13000);
-  }, 21000);
+  function isOfflineForToast() {
+    return window.location.protocol === 'file:' ||
+           !['http:', 'https:'].includes(window.location.protocol) ||
+           navigator.onLine === false;
+  }
+
+  function cancelPendingToast() {
+    if (offlineToastTimer !== null) {
+      clearTimeout(offlineToastTimer);
+      offlineToastTimer = null;
+    }
+    if (hideToastTimer !== null) {
+      clearTimeout(hideToastTimer);
+      hideToastTimer = null;
+    }
+    toast.classList.remove('show');
+  }
+
+  function scheduleOfflineToast() {
+    if (!isOfflineForToast() || hasAlreadyShown() || offlineToastTimer !== null) return;
+
+    // Show only after the page has remained offline for 21 seconds.
+    offlineToastTimer = window.setTimeout(() => {
+      offlineToastTimer = null;
+      if (!isOfflineForToast() || hasAlreadyShown()) return;
+
+      toast.classList.add('show');
+      markAsShown();
+
+      // Keep the notification visible for 13 seconds.
+      hideToastTimer = window.setTimeout(() => {
+        toast.classList.remove('show');
+        hideToastTimer = null;
+      }, 13000);
+    }, 21000);
+  }
+
+  function handleConnectionChange() {
+    if (isOfflineForToast()) {
+      scheduleOfflineToast();
+    } else {
+      cancelPendingToast();
+    }
+  }
+
+  window.addEventListener('offline', handleConnectionChange);
+  window.addEventListener('online', handleConnectionChange);
+
+  // A downloaded file is treated as offline immediately; hosted pages
+  // show this notification only after the browser reports an offline state.
+  handleConnectionChange();
 })();
 
 // =========================
