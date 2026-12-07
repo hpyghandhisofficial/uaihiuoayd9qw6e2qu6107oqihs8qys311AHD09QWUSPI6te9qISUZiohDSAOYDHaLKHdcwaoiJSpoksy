@@ -444,6 +444,65 @@ color:#ffd36a;
 
 }
 
+
+/* iPhone-inspired one-time welcome toast */
+.download-toast{
+  position:fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left:50%;
+  width:min( calc(100% - 28px), 410px );
+  padding:14px 16px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:rgba(28,30,36,.88);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;
+  box-shadow:0 12px 38px rgba(0,0,0,.38);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  backdrop-filter:blur(24px) saturate(1.5);
+  z-index:10000;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-145%);
+  transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .35s ease;
+}
+.download-toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.toast-icon{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  background:linear-gradient(145deg,#363b49,#171b25);
+}
+.toast-copy{min-width:0;flex:1;text-align:left}
+.toast-topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:4px;
+  font-size:12px;
+  color:#c7cbd4;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.toast-time{font-size:11px;color:#aeb4c0;font-weight:500}
+.toast-title{font-size:14px;font-weight:800;line-height:1.3}
+.toast-message{font-size:13px;line-height:1.45;color:#e2e5eb;margin-top:3px}
+@media(max-width:600px){
+  .download-toast{top:max(10px,env(safe-area-inset-top));padding:12px 14px;border-radius:19px}
+  .toast-title{font-size:13px}
+  .toast-message{font-size:12px}
+}
+
 /* MOBILE V3 */
 
 @media(max-width:600px){
@@ -522,6 +581,18 @@ document.addEventListener('keydown',e=>{
 </head>
 
 <body>
+
+<div class="download-toast" id="downloadToast" role="status" aria-live="polite">
+  <div class="toast-icon">📸</div>
+  <div class="toast-copy">
+    <div class="toast-topline">
+      <span>HPY GHANDHIS COMMUNITY</span>
+      <span class="toast-time">now</span>
+    </div>
+    <div class="toast-title">Caught You Checking We Out 👀</div>
+    <div class="toast-message">Bro Really Downloaded It? 💀 You’ve Been Found Out. 📸 You Are Now Officially Part Of This Community’s Story The Curious Part 😂</div>
+  </div>
+</div>
 
 <div class="container">
 
@@ -729,9 +800,10 @@ class="meme">
 // =========================
 // COMMUNITY STATISTICS
 // =========================
-// Hosted website: simulated statistics update automatically.
-// Downloaded/local HTML (file://): all four values remain fixed,
-// even when the device itself has an internet connection.
+// Online count changes gradually while the hosted page is open and online.
+// A reload restores the last saved values instead of resetting the counters.
+// When the page is offline (or opened as a local file), every statistic stays
+// frozen. Members, Peak Today and Visitors do not automatically increase.
 const isHosted = ['http:', 'https:'].includes(window.location.protocol);
 const statElements = {
   members: document.getElementById('members'),
@@ -739,80 +811,143 @@ const statElements = {
   peak: document.getElementById('peak'),
   visitors: document.getElementById('visitors')
 };
-const initialStats = { members: 947283, online: 62418, peak: 68214, visitors: 12847 };
-const statsStorageKey = 'hpyGhandhisCommunityStatsV1';
-const formatNumber = value => value.toLocaleString('en-US');
 
-// Hosted pages restore the last saved values after reload. Local downloaded
-// HTML intentionally uses the fixed starting values and never animates stats.
+const initialStats = {
+  members: 947283,
+  online: 62418,
+  peak: 68214,
+  visitors: 12847
+};
+const statsStorageKey = 'hpyGhandhisCommunityStatsV2';
+const formatNumber = value => Math.round(value).toLocaleString('en-US');
+
 let savedStats = null;
 if (isHosted) {
   try {
     const raw = localStorage.getItem(statsStorageKey);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && ['members','online','peak','visitors'].every(k => Number.isFinite(parsed[k]))) {
+      if (parsed && ['members', 'online', 'peak', 'visitors']
+        .every(key => Number.isFinite(parsed[key]))) {
         savedStats = parsed;
       }
     }
   } catch (_) {}
 }
+
 let members = savedStats ? savedStats.members : initialStats.members;
 let online = savedStats ? savedStats.online : initialStats.online;
 let peakToday = savedStats ? savedStats.peak : initialStats.peak;
 let visitors = savedStats ? savedStats.visitors : initialStats.visitors;
 
-function saveStats(){
+function saveStats() {
   if (!isHosted) return;
   try {
-    localStorage.setItem(statsStorageKey, JSON.stringify({ members, online, peak: peakToday, visitors }));
+    localStorage.setItem(statsStorageKey, JSON.stringify({
+      members, online, peak: peakToday, visitors
+    }));
   } catch (_) {}
 }
 
-function renderStats(){
-  statElements.members.textContent = formatNumber(members);
-  statElements.online.textContent = formatNumber(online);
-  statElements.peak.textContent = formatNumber(peakToday);
-  statElements.visitors.textContent = formatNumber(visitors);
+function isStatsOffline() {
+  // A downloaded HTML file (file://) is always treated as offline stats.
+  // Hosted pages use the browser's network status.
+  return window.location.protocol === 'file:' ||
+         !['http:', 'https:'].includes(window.location.protocol) ||
+         navigator.onLine === false;
 }
 
-function randomOnlineChange(){
-  const largeChange = Math.random() < 0.25;
-  const amount = largeChange
-    ? 10000 + Math.floor(Math.random() * 40001)
-    : 500 + Math.floor(Math.random() * 9501);
+function renderStats() {
+  const statsAreOffline = isStatsOffline();
+  const values = {
+    members: members,
+    online: online,
+    peak: peakToday,
+    visitors: visitors
+  };
+
+  Object.entries(statElements).forEach(([key, element]) => {
+    element.textContent = statsAreOffline ? 'OFFLINE' : formatNumber(values[key]);
+    element.classList.toggle('is-offline', statsAreOffline);
+  });
+}
+
+// Small changes only: usually 1–3 people per update, occasionally 4–6.
+// The direction is chosen randomly each time, with a soft lower/upper limit.
+let onlineTimer = null;
+
+function scheduleNextOnlineChange() {
+  if (!isHosted || isStatsOffline() || document.hidden) return;
+
+  const delay = 2200 + Math.floor(Math.random() * 4801);
+  onlineTimer = setTimeout(updateOnlineCount, delay);
+}
+
+function updateOnlineCount() {
+  onlineTimer = null;
+  if (!isHosted || isStatsOffline() || document.hidden) return;
+
+  const occasionalSmallStep = Math.random() < 0.12;
+  const step = occasionalSmallStep
+    ? 4 + Math.floor(Math.random() * 3)
+    : 1 + Math.floor(Math.random() * 3);
+
   const direction = Math.random() < 0.5 ? -1 : 1;
-  let nextOnline = online + direction * amount;
-  if (nextOnline < 10000 || nextOnline > 500000) nextOnline = online - direction * amount;
-  online = Math.max(10000, Math.min(500000, nextOnline));
+  const lowerLimit = 10000;
+  const upperLimit = 150000;
+
+  if ((direction < 0 && online > lowerLimit) ||
+      (direction > 0 && online < upperLimit)) {
+    online += direction * step;
+  }
+
+  online = Math.max(lowerLimit, Math.min(upperLimit, online));
   if (online > peakToday) peakToday = online;
+
   renderStats();
   saveStats();
   scheduleNextOnlineChange();
 }
 
-function scheduleNextOnlineChange(){
-  const delay = 2500 + Math.floor(Math.random() * 15501);
-  setTimeout(randomOnlineChange, delay);
+function pauseOnlineChanges() {
+  if (onlineTimer !== null) {
+    clearTimeout(onlineTimer);
+    onlineTimer = null;
+  }
 }
+
+function resumeOnlineChanges() {
+  pauseOnlineChanges();
+  scheduleNextOnlineChange();
+}
+
+window.addEventListener('offline', () => {
+  pauseOnlineChanges();
+  renderStats();
+});
+window.addEventListener('online', () => {
+  renderStats();
+  resumeOnlineChanges();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseOnlineChanges();
+  else resumeOnlineChanges();
+});
 
 renderStats();
-if (isHosted) {
+saveStats();
+if (isHosted && !isStatsOffline() && !document.hidden) {
   scheduleNextOnlineChange();
-  setInterval(() => {
-    members += Math.floor(Math.random() * 3);
-    renderStats();
-    saveStats();
-  }, 12000);
-  setInterval(() => {
-    visitors += Math.floor(Math.random() * 8);
-    renderStats();
-    saveStats();
-  }, 6000);
-  saveStats();
 }
-
-let joinCount = 0;
+setInterval(() => {
+  if (isStatsOffline()) {
+    pauseOnlineChanges();
+    renderStats();
+  } else {
+    renderStats();
+    if (!document.hidden && onlineTimer === null) scheduleNextOnlineChange();
+  }
+}, 3000);
 
 // =========================
 // COMMUNITY STATUS
@@ -948,6 +1083,43 @@ Math.random()*memes.length
 ];
 
 }
+
+// =========================
+// ONE-TIME iPHONE-STYLE TOAST
+// Appears 21 seconds after opening and stays visible for about 13 seconds.
+// The browser remembers that it has already appeared, so it will not repeat.
+(function setupOneTimeToast() {
+  const toast = document.getElementById('downloadToast');
+  const shownKey = 'hpyGhandhisOneTimeToastShownV1';
+  if (!toast) return;
+
+  let alreadyShown = false;
+  try {
+    alreadyShown = localStorage.getItem(shownKey) === 'yes';
+  } catch (_) {
+    try {
+      alreadyShown = sessionStorage.getItem(shownKey) === 'yes';
+    } catch (_) {}
+  }
+
+  if (alreadyShown) return;
+
+  window.setTimeout(() => {
+    toast.classList.add('show');
+
+    try {
+      localStorage.setItem(shownKey, 'yes');
+    } catch (_) {
+      try {
+        sessionStorage.setItem(shownKey, 'yes');
+      } catch (_) {}
+    }
+
+    window.setTimeout(() => {
+      toast.classList.remove('show');
+    }, 13000);
+  }, 21000);
+})();
 
 // =========================
 // NEW RECORD
