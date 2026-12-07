@@ -227,6 +227,18 @@ font-weight:800;
 
 }
 
+.number.is-offline{
+  font-size:1.05rem;
+  letter-spacing:.08em;
+  color:#ff8585;
+}
+
+.dot.is-offline{
+  background:#ff6262;
+  box-shadow:0 0 10px #ff6262, 0 0 20px #ff6262;
+  animation:none;
+}
+
 .dot{
 
 width:12px;
@@ -567,7 +579,7 @@ class="number">
 id="online"
 class="number">
 
-42,918
+62,418
 
 </div>
 
@@ -715,186 +727,92 @@ class="meme">
 <script>
 
 // =========================
-// STORAGE
+// COMMUNITY STATISTICS
 // =========================
+// Hosted website: simulated statistics update automatically.
+// Downloaded/local HTML (file://): all four values remain fixed,
+// even when the device itself has an internet connection.
+const isHosted = ['http:', 'https:'].includes(window.location.protocol);
+const statElements = {
+  members: document.getElementById('members'),
+  online: document.getElementById('online'),
+  peak: document.getElementById('peak'),
+  visitors: document.getElementById('visitors')
+};
+const initialStats = { members: 947283, online: 62418, peak: 68214, visitors: 12847 };
+const statsStorageKey = 'hpyGhandhisCommunityStatsV1';
+const formatNumber = value => value.toLocaleString('en-US');
+
+// Hosted pages restore the last saved values after reload. Local downloaded
+// HTML intentionally uses the fixed starting values and never animates stats.
+let savedStats = null;
+if (isHosted) {
+  try {
+    const raw = localStorage.getItem(statsStorageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && ['members','online','peak','visitors'].every(k => Number.isFinite(parsed[k]))) {
+        savedStats = parsed;
+      }
+    }
+  } catch (_) {}
+}
+let members = savedStats ? savedStats.members : initialStats.members;
+let online = savedStats ? savedStats.online : initialStats.online;
+let peakToday = savedStats ? savedStats.peak : initialStats.peak;
+let visitors = savedStats ? savedStats.visitors : initialStats.visitors;
+
+function saveStats(){
+  if (!isHosted) return;
+  try {
+    localStorage.setItem(statsStorageKey, JSON.stringify({ members, online, peak: peakToday, visitors }));
+  } catch (_) {}
+}
+
+function renderStats(){
+  statElements.members.textContent = formatNumber(members);
+  statElements.online.textContent = formatNumber(online);
+  statElements.peak.textContent = formatNumber(peakToday);
+  statElements.visitors.textContent = formatNumber(visitors);
+}
+
+function randomOnlineChange(){
+  const largeChange = Math.random() < 0.25;
+  const amount = largeChange
+    ? 10000 + Math.floor(Math.random() * 40001)
+    : 500 + Math.floor(Math.random() * 9501);
+  const direction = Math.random() < 0.5 ? -1 : 1;
+  let nextOnline = online + direction * amount;
+  if (nextOnline < 10000 || nextOnline > 500000) nextOnline = online - direction * amount;
+  online = Math.max(10000, Math.min(500000, nextOnline));
+  if (online > peakToday) peakToday = online;
+  renderStats();
+  saveStats();
+  scheduleNextOnlineChange();
+}
+
+function scheduleNextOnlineChange(){
+  const delay = 2500 + Math.floor(Math.random() * 15501);
+  setTimeout(randomOnlineChange, delay);
+}
+
+renderStats();
+if (isHosted) {
+  scheduleNextOnlineChange();
+  setInterval(() => {
+    members += Math.floor(Math.random() * 3);
+    renderStats();
+    saveStats();
+  }, 12000);
+  setInterval(() => {
+    visitors += Math.floor(Math.random() * 8);
+    renderStats();
+    saveStats();
+  }, 6000);
+  saveStats();
+}
 
 let joinCount = 0;
-
-let peakToday =
-parseInt(
-localStorage.getItem('peakToday')
-) || 58214;
-
-let members =
-parseInt(
-localStorage.getItem('members')
-) || 947283;
-
-let visitors =
-parseInt(
-localStorage.getItem('visitors')
-) || 12847;
-
-// LOAD DATA
-
-document
-.getElementById('members')
-.innerText =
-members.toLocaleString('en-US');
-
-document
-.getElementById('visitors')
-.innerText =
-visitors.toLocaleString('en-US');
-
-document
-.getElementById('peak')
-.innerText =
-peakToday.toLocaleString('en-US');
-
-// =========================
-// ONLINE SYSTEM
-// =========================
-
-function getRealisticOnline(){
-
-const hour =
-new Date().getHours();
-
-if(hour >= 0 && hour < 5){
-
-return 36000 +
-Math.floor(Math.random()*4000);
-
-}
-
-if(hour >= 5 && hour < 10){
-
-return 42000 +
-Math.floor(Math.random()*5000);
-
-}
-
-if(hour >= 10 && hour < 15){
-
-return 50000 +
-Math.floor(Math.random()*6000);
-
-}
-
-if(hour >= 15 && hour < 19){
-
-return 47000 +
-Math.floor(Math.random()*5000);
-
-}
-
-return 55000 +
-Math.floor(Math.random()*7000);
-
-}
-
-let online =
-getRealisticOnline();
-
-document
-.getElementById('online')
-.innerText =
-online.toLocaleString('en-US');
-
-// =========================
-// ONLINE UPDATE
-// =========================
-
-if(location.protocol !== 'file:'){
-
-setInterval(()=>{
-
-online +=
-Math.floor(Math.random()*400)-200;
-
-online = Math.max(
-30000,
-online
-);
-
-document
-.getElementById('online')
-.innerText =
-online.toLocaleString('en-US');
-
-if(online > peakToday){
-
-peakToday = online;
-
-localStorage.setItem(
-'peakToday',
-peakToday
-);
-
-showRecord();
-
-}
-
-document
-.getElementById('peak')
-.innerText =
-peakToday.toLocaleString('en-US');
-
-},5000);
-
-}
-
-// =========================
-// MEMBERS UPDATE
-// =========================
-
-if(location.protocol !== 'file:'){
-
-setInterval(()=>{
-
-members +=
-Math.floor(Math.random()*3);
-
-document
-.getElementById('members')
-.innerText =
-members.toLocaleString('en-US');
-
-localStorage.setItem(
-'members',
-members
-);
-
-},12000);
-
-}
-
-// =========================
-// VISITORS UPDATE
-// =========================
-
-function updateVisitors(){
-
-// Tambah sedikit demi sedikit dengan jeda yang tidak tetap.
-visitors += 1 + Math.floor(Math.random()*5);
-
-document
-.getElementById('visitors')
-.innerText =
-visitors.toLocaleString('en-US');
-
-localStorage.setItem(
-'visitors',
-visitors
-);
-
-setTimeout(updateVisitors, 4000 + Math.floor(Math.random()*8000));
-}
-
-if(location.protocol !== 'file:'){
-setTimeout(updateVisitors, 4000 + Math.floor(Math.random()*8000));
-}
 
 // =========================
 // COMMUNITY STATUS
