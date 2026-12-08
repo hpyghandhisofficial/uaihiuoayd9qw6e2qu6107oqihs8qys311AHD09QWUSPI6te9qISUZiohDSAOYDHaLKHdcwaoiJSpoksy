@@ -20,8 +20,8 @@ button,a{font:inherit}
 .profile{text-align:center}
 .avatar{width:94px;height:94px;margin:0 auto 19px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 45px rgba(0,0,0,.28),0 0 34px rgba(91,141,255,.2),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .name-row{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
-h1{font:500 clamp(27px,6vw,38px)/1.35 var(--script);margin:0;letter-spacing:-1.4px;text-shadow:0 3px 24px rgba(145,157,255,.2)}
-.verified{width:20px;height:20px;flex:none;filter:drop-shadow(0 2px 8px rgba(65,130,255,.4))}
+h1{font:500 clamp(27px,6vw,38px)/1.15 var(--script);position:relative;top:-1px;margin:0;letter-spacing:-1.4px;text-shadow:0 3px 24px rgba(145,157,255,.2)}
+.verified{position:relative;top:2px;width:23px;height:23px;flex:none;filter:drop-shadow(0 2px 7px rgba(224,174,65,.38));vertical-align:middle}
 .counts{display:flex;justify-content:center;align-items:center;gap:21px;margin:14px 0 25px;color:var(--muted);font-size:13px}
 .counts strong{color:#f4f5ff;font-size:15px;font-weight:700;margin-right:4px;font-variant-numeric:tabular-nums}
 .count-divider{height:23px;width:1px;background:rgba(255,255,255,.18)}
@@ -89,10 +89,17 @@ img, svg { -webkit-user-drag: none; user-drag: none; }
     <div class="avatar" aria-label="Foto profil emoji sunglasses">😎</div>
     <div class="name-row">
       <h1>Hpy Ghandhis</h1>
-      <svg class="verified" viewBox="0 0 24 24" aria-label="Verified" role="img"><circle cx="12" cy="12" r="11" fill="#3985f6"/><path d="m7 12.3 3.1 3.1L17.4 8" fill="none" stroke="#fff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="verified" viewBox="0 0 28 28" aria-label="Gold verified badge" role="img" title="Verified">
+        <defs>
+          <linearGradient id="goldBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset=".42" stop-color="#e7bd58"/><stop offset="1" stop-color="#a96d16"/></linearGradient>
+        </defs>
+        <path d="M14 1.2 17.1 3l3.6-.2 1.7 3.1 3.1 1.7-.2 3.6 1.8 2.8-1.8 3.1.2 3.6-3.1 1.7-1.7 3.1-3.6-.2L14 27l-3.1-1.8-3.6.2-1.7-3.1-3.1-1.7.2-3.6L.9 14l1.8-3.1-.2-3.6 3.1-1.7 1.7-3.1 3.6.2L14 1.2Z" fill="url(#goldBadge)" stroke="#f8df98" stroke-width=".7" stroke-linejoin="round"/>
+        <path d="M14 4.1 16.5 5.5l2.9-.1 1.3 2.5 2.5 1.3-.1 2.9 1.4 1.9-1.4 2.5.1 2.9-2.5 1.3-1.3 2.5-2.9-.1L14 24.5l-2.5-1.4-2.9.1-1.3-2.5-2.5-1.3.1-2.9L3.5 14l1.4-2.5-.1-2.9 2.5-1.3 1.3-2.5 2.9.1L14 4.1Z" fill="none" stroke="#fff2c5" stroke-opacity=".7" stroke-width=".65"/>
+        <path d="m8.8 14.1 3.2 3.1 7.1-7.2" fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
     <div class="counts" aria-label="Followers and following">
-      <span><strong id="followers">30,000</strong> Followers</span>
+      <span><strong id="followers">100,000</strong> Followers</span>
       <span class="count-divider"></span>
       <span><strong>1</strong> Following</span>
     </div>
@@ -185,15 +192,23 @@ document.querySelectorAll(".tab").forEach(tab=>{
   });
 });
 
-/* Counter bertahap lokal: +1 tiap 3–10 hari. Jadwal tersimpan agar reload tidak mengulang.
+/* Counter bertahap lokal: mulai 100.000, +1 tiap 3–10 hari. Jadwal tersimpan agar reload tidak mengulang.
    Data localStorage hanya berlaku pada browser/perangkat ini. */
-const STORAGE_KEY="hpy_ghandhis_followers_v1";
+const STORAGE_KEY="hpy_ghandhis_followers_v2";
+const LEGACY_STORAGE_KEY="hpy_ghandhis_followers_v1";
 const DAY=86400000;
 const now=Date.now();
 let state;
 try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){state=null}
-if(!state||!Number.isInteger(state.count)||state.count<30000||!Number.isFinite(state.nextAt)){
-  state={count:30000,nextAt:now+(3+Math.floor(Math.random()*8))*DAY};
+if(!state||!Number.isInteger(state.count)||state.count<100000||!Number.isFinite(state.nextAt)){
+  // Migrasi dari versi 30.000: pertahankan pertumbuhan sebelumnya dan jadwal berikutnya.
+  let legacy=null;
+  try{legacy=JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY)||"null")}catch(e){legacy=null}
+  if(legacy&&Number.isInteger(legacy.count)&&legacy.count>=30000&&Number.isFinite(legacy.nextAt)){
+    state={count:100000+(legacy.count-30000),nextAt:legacy.nextAt};
+  }else{
+    state={count:100000,nextAt:now+(3+Math.floor(Math.random()*8))*DAY};
+  }
 }
 if(now>=state.nextAt){
   const elapsedPeriods=Math.floor((now-state.nextAt)/(3*DAY))+1;
