@@ -1,1233 +1,264 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>
-Hpy Ghandhis Community
-</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="Hpy Ghandhis — personal links and information.">
+<title>Hpy Ghandhis — Bio Link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playwrite+AU+QLD:wght@400;500&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:dark;--bg:#090b16;--glass:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--muted:#a5a9bd;--white:#f6f7ff;--blue:#5b8dff;--violet:#a78bfa;--script:"Playwrite AU QLD","Segoe Script",cursive;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--white);background:radial-gradient(ellipse at 16% 8%,rgba(79,100,190,.22),transparent 35%),radial-gradient(ellipse at 85% 25%,rgba(126,74,178,.18),transparent 32%),linear-gradient(145deg,#0b0e1b,#111426 55%,#090b15);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;z-index:-1}
+body:before{background:#456cff;top:45%;left:-220px}body:after{background:#9b65e8;right:-220px;top:8%}
+button,a{font:inherit}
+.page{width:min(100% - 32px,560px);margin:0 auto;padding:54px 0 28px}
+.profile{text-align:center}
+.avatar{width:94px;height:94px;margin:0 auto 19px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 45px rgba(0,0,0,.28),0 0 34px rgba(91,141,255,.2),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.name-row{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+h1{font:500 clamp(27px,6vw,38px)/1.35 var(--script);margin:0;letter-spacing:-1.4px;text-shadow:0 3px 24px rgba(145,157,255,.2)}
+.verified{width:20px;height:20px;flex:none;filter:drop-shadow(0 2px 8px rgba(65,130,255,.4))}
+.counts{display:flex;justify-content:center;align-items:center;gap:21px;margin:14px 0 25px;color:var(--muted);font-size:13px}
+.counts strong{color:#f4f5ff;font-size:15px;font-weight:700;margin-right:4px;font-variant-numeric:tabular-nums}
+.count-divider{height:23px;width:1px;background:rgba(255,255,255,.18)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.045);box-shadow:0 15px 40px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.tab{position:relative;min-width:0;border:0;border-radius:12px;padding:12px 4px;color:#aeb3c9;background:transparent;font-size:clamp(10px,2.6vw,12px);font-weight:600;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
+.tab[aria-selected=true]{color:#fff;background:linear-gradient(135deg,rgba(91,141,255,.28),rgba(167,139,250,.17));box-shadow:inset 0 0 0 1px rgba(165,184,255,.2),0 0 22px rgba(91,141,255,.12)}
+.rule{height:1px;margin:25px 2px 20px;background:linear-gradient(90deg,transparent,rgba(183,195,255,.24),rgba(160,140,255,.3),transparent)}
+.panel{display:none;animation:appear .35s ease both}.panel.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.links{display:grid;gap:11px}
+.social{--glow:91,141,255;position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:61px;padding:12px 17px;border:1px solid rgba(255,255,255,.13);border-radius:17px;text-decoration:none;color:#f4f5ff;background:linear-gradient(115deg,rgba(255,255,255,.085),rgba(255,255,255,.035));box-shadow:0 9px 25px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.social:before{content:"";position:absolute;z-index:-1;inset:-1px;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(var(--glow),.23),transparent 48%);opacity:0;transition:opacity .3s}
+.social:after{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:28%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);transition:left .55s ease}
+.social:hover{transform:translateY(-2px);border-color:rgba(173,190,255,.3);box-shadow:0 14px 30px rgba(0,0,0,.24),0 0 22px rgba(91,141,255,.1),inset 0 1px rgba(255,255,255,.14)}
+.social:hover:before,.social:active:before{opacity:1}.social:hover:after{left:115%}
+.social:active{transform:scale(.985);box-shadow:0 0 0 1px rgba(139,170,255,.25),0 0 27px rgba(91,141,255,.22)}
+.social.primary{border-color:rgba(111,153,255,.34);background:linear-gradient(110deg,rgba(73,116,230,.2),rgba(255,255,255,.045));box-shadow:0 12px 32px rgba(35,67,153,.18),inset 0 1px rgba(255,255,255,.16)}
+.social-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;color:#e9edff}
+.social-icon svg{width:23px;height:23px;display:block}
+.social-label{font-size:14px;font-weight:600;letter-spacing:.1px}
+.arrow{margin-left:auto;color:#9ca6c7;font-size:19px;transition:transform .2s}.social:hover .arrow{transform:translateX(3px);color:#fff}
+.empty{padding:30px 22px;text-align:center;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px)}
+.empty-icon{font-size:25px;margin-bottom:10px}.empty h2{font:500 22px var(--script);margin:0 0 8px}.empty p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.info-card{padding:23px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05);box-shadow:0 14px 34px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px)}
+.info-card h2{font:500 22px var(--script);margin:0 0 12px}.info-card p{margin:0;color:#c0c4d5;font-size:14px;line-height:1.85}
+footer{margin-top:29px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);text-align:center;color:#858ba4;font:400 13px var(--script)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(20,24,43,.88);color:#f5f6ff;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(18px);transition:.25s;z-index:5;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:390px){.page{width:min(100% - 24px,560px);padding-top:38px}.tabs{gap:2px;padding:4px}.tab{padding:11px 2px}.social{min-height:58px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
+/* Protection Mode: UI deterrence only; browser developer tools cannot be locked by a webpage. */
+body, body *:not(input):not(textarea):not([contenteditable="true"]) {
+  -webkit-user-select: none;
+  user-select: none;
 }
-
-html,
-body{
-width:100%;
-overflow-x:hidden;
+img, svg { -webkit-user-drag: none; user-drag: none; }
+.security-overlay {
+  position: fixed; inset: 0; z-index: 99999; display: none;
+  align-items: center; justify-content: center; padding: 22px;
+  background: rgba(5,7,17,.72); backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
-
-body{
-
-min-height:100vh;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-padding:12px;
-
-background:
-radial-gradient(circle at top left,#00c3ff55,transparent 35%),
-radial-gradient(circle at bottom right,#0099ff44,transparent 35%),
-#050816;
-
-color:white;
-
+.security-overlay.visible { display: flex; }
+.security-dialog {
+  width: min(100%, 390px); padding: 26px 23px; text-align: center;
+  border: 1px solid rgba(155,180,255,.28); border-radius: 22px;
+  background: linear-gradient(145deg,rgba(34,42,72,.96),rgba(15,18,34,.96));
+  box-shadow: 0 24px 80px rgba(0,0,0,.48),0 0 34px rgba(91,141,255,.15);
 }
-
-.container{
-width:100%;
-max-width:700px;
-margin:auto;
-}
-
-.card{
-
-width:100%;
-
-background:
-rgba(255,255,255,.08);
-
-backdrop-filter:
-blur(25px);
-
--webkit-backdrop-filter:
-blur(25px);
-
-border:
-1px solid rgba(255,255,255,.1);
-
-border-radius:30px;
-
-padding:20px;
-
-overflow:hidden;
-
-text-align:center;
-
-box-shadow:
-0 0 30px rgba(0,180,255,.15);
-
-}
-
-.avatar{
-font-size:70px;
-}
-
-.title{
-
-font-size:2rem;
-
-font-weight:800;
-
-margin-top:10px;
-
-line-height:1.15;
-
-}
-
-.welcome{
-
-margin-top:18px;
-
-font-size:1.4rem;
-
-font-weight:800;
-
-line-height:1.3;
-
-}
-
-.bio{
-
-margin-top:10px;
-
-line-height:1.8;
-
-color:#d7f4ff;
-
-font-size:1rem;
-
-}
-
-.join-btn{
-
-width:100%;
-
-margin-top:20px;
-
-padding:18px;
-
-border:none;
-
-border-radius:20px;
-
-background:#09111f;
-
-color:white;
-
-cursor:pointer;
-
-font-size:1rem;
-
-font-weight:700;
-
-position:relative;
-
-overflow:hidden;
-
-z-index:1;
-
-}
-
-.join-btn::before{
-
-content:'';
-
-position:absolute;
-
-inset:-2px;
-
-border-radius:22px;
-
-z-index:-1;
-
-background:
-linear-gradient(
-90deg,
-#00ffff,
-#00aaff,
-#58dfff,
-#00ffff
-);
-
-background-size:300%;
-
-animation:borderMove 4s linear infinite;
-
-}
-
-@keyframes borderMove{
-
-100%{
-background-position:300%;
-}
-
-}
-
-.divider{
-
-height:1px;
-
-margin:22px 0;
-
-background:
-rgba(255,255,255,.1);
-
-}
-
-.stats{
-
-display:grid;
-
-grid-template-columns:
-repeat(2,1fr);
-
-gap:10px;
-
-}
-
-.box{
-
-background:
-rgba(255,255,255,.06);
-
-padding:16px;
-
-border-radius:18px;
-
-}
-
-.number{
-
-font-size:1.8rem;
-
-font-weight:800;
-
-}
-
-.number.is-offline{
-  font-size:1.05rem;
-  letter-spacing:.08em;
-  color:#ff8585;
-}
-
-.dot.is-offline{
-  background:#ff6262;
-  box-shadow:0 0 10px #ff6262, 0 0 20px #ff6262;
-  animation:none;
-}
-
-.dot{
-
-width:12px;
-height:12px;
-
-display:inline-block;
-
-border-radius:50%;
-
-background:#00ff66;
-
-box-shadow:
-0 0 10px #00ff66,
-0 0 20px #00ff66;
-
-animation:blink 1.2s infinite;
-
-}
-
-@keyframes blink{
-
-50%{
-opacity:.35;
-transform:scale(.8);
-}
-
-}
-
-.info-grid{
-
-display:grid;
-
-grid-template-columns:
-repeat(2,1fr);
-
-gap:10px;
-
-margin-top:15px;
-
-}
-
-.info{
-
-background:
-rgba(255,255,255,.06);
-
-padding:16px;
-
-border-radius:18px;
-
-line-height:1.4;
-
-}
-
-.rank-card{
-
-grid-column:span 2;
-
-}
-
-.status{
-
-color:#6dff90;
-
-font-weight:bold;
-
-animation:pulse 1.5s infinite;
-
-}
-
-@keyframes pulse{
-
-50%{
-opacity:.45;
-}
-
-}
-
-.footer{
-
-margin-top:20px;
-
-font-size:.9rem;
-
-opacity:.8;
-
-}
-/* MODAL */
-
-.modal{
-
-display:none;
-
-position:fixed;
-
-top:0;
-left:0;
-
-width:100%;
-height:100%;
-
-background:
-rgba(0,0,0,.82);
-
-justify-content:center;
-align-items:center;
-
-padding:20px;
-
-z-index:9999;
-
-}
-
-.modal-box{
-
-width:100%;
-
-max-width:360px;
-
-background:
-rgba(16,24,40,.95);
-
-padding:25px;
-
-border-radius:24px;
-
-text-align:center;
-
-border:
-1px solid rgba(255,255,255,.08);
-
-}
-
-.lock{
-
-font-size:60px;
-
-margin-bottom:10px;
-
-}
-
-.reject{
-
-margin:10px 0;
-
-font-weight:800;
-
-color:#ff7272;
-
-}
-
-.buttons{
-
-display:flex;
-
-gap:10px;
-
-margin-top:15px;
-
-}
-
-.buttons button{
-
-flex:1;
-
-padding:12px;
-
-border:none;
-
-border-radius:10px;
-
-cursor:pointer;
-
-font-size:15px;
-
-}
-
-.ok{
-
-background:#00aaff;
-
-color:white;
-
-}
-
-.cancel{
-
-background:#222;
-
-color:white;
-
-}
-
-.meme{
-
-margin-top:12px;
-
-min-height:24px;
-
-font-weight:bold;
-
-color:#ffd36a;
-
-}
-
-
-/* iPhone-inspired one-time welcome toast */
-.download-toast{
-  position:fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left:50%;
-  width:min( calc(100% - 28px), 410px );
-  padding:14px 16px;
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  background:rgba(28,30,36,.88);
-  color:#fff;
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:22px;
-  box-shadow:0 12px 38px rgba(0,0,0,.38);
-  -webkit-backdrop-filter:blur(24px) saturate(1.5);
-  backdrop-filter:blur(24px) saturate(1.5);
-  z-index:10000;
-  pointer-events:none;
-  opacity:0;
-  pointer-events:none;
-  transform:translate(-50%,-145%);
-  transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .35s ease;
-}
-.download-toast.show{
-  opacity:1;
-  transform:translate(-50%,0);
-}
-.toast-icon{
-  width:40px;
-  height:40px;
-  flex:0 0 40px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  background:linear-gradient(145deg,#363b49,#171b25);
-}
-.toast-copy{min-width:0;flex:1;text-align:left}
-.toast-topline{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-bottom:4px;
-  font-size:12px;
-  color:#c7cbd4;
-  font-weight:700;
-  letter-spacing:.02em;
-}
-.toast-time{font-size:11px;color:#aeb4c0;font-weight:500}
-.toast-title{font-size:14px;font-weight:800;line-height:1.3}
-.toast-message{font-size:13px;line-height:1.45;color:#e2e5eb;margin-top:3px}
-@media(max-width:600px){
-  .download-toast{top:max(10px,env(safe-area-inset-top));padding:12px 14px;border-radius:19px}
-  .toast-title{font-size:13px}
-  .toast-message{font-size:12px}
-}
-
-/* MOBILE V3 */
-
-@media(max-width:600px){
-
-body{
-padding:10px;
-}
-
-.card{
-padding:16px;
-border-radius:22px;
-}
-
-.avatar{
-font-size:60px;
-}
-
-.title{
-font-size:1.8rem;
-}
-
-.welcome{
-font-size:1.15rem;
-}
-
-.bio{
-font-size:.95rem;
-line-height:1.6;
-}
-
-.number{
-font-size:1.35rem;
-}
-
-.box,
-.info{
-padding:14px;
-}
-
-.join-btn{
-padding:16px;
-font-size:.95rem;
-}
-
-.stats,
-.info-grid{
-gap:8px;
-}
-
-.rank-card{
-grid-column:span 2;
-}
-
+.security-symbol { font-size: 30px; margin-bottom: 12px; }
+.security-dialog h2 { margin: 0 0 10px; font: 500 22px var(--script); }
+.security-dialog p { margin: 0; color: #c0c6dc; font: 13px/1.7 var(--sans); }
+.security-close {
+  margin-top: 19px; padding: 10px 19px; border: 1px solid rgba(174,194,255,.3);
+  border-radius: 12px; color: white; font-weight: 600; cursor: pointer;
+  background: linear-gradient(120deg,rgba(79,123,235,.35),rgba(153,119,230,.22));
 }
 
 </style>
-
-<style>
-*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-img{pointer-events:none;-webkit-user-drag:none}
-</style>
-<script>
-document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('dragstart',e=>e.preventDefault());
-document.addEventListener('copy',e=>e.preventDefault());
-document.addEventListener('cut',e=>e.preventDefault());
-document.addEventListener('paste',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{
- const k=e.key.toUpperCase();
- if(k==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(k))||(e.ctrlKey&&['U','S','A','C','P'].includes(k))){
-  e.preventDefault();e.stopPropagation();
- }
-});
-</script>
-
 </head>
-
 <body>
-
-<div class="download-toast" id="downloadToast" role="status" aria-live="polite">
-  <div class="toast-icon">📸</div>
-  <div class="toast-copy">
-    <div class="toast-topline">
-      <span>HPY GHANDHIS COMMUNITY</span>
-      <span class="toast-time">now</span>
+<main class="page">
+  <header class="profile">
+    <div class="avatar" aria-label="Foto profil emoji sunglasses">😎</div>
+    <div class="name-row">
+      <h1>Hpy Ghandhis</h1>
+      <svg class="verified" viewBox="0 0 24 24" aria-label="Verified" role="img"><circle cx="12" cy="12" r="11" fill="#3985f6"/><path d="m7 12.3 3.1 3.1L17.4 8" fill="none" stroke="#fff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div class="toast-title">Caught You Checking We Out 👀</div>
-    <div class="toast-message">Bro Really Downloaded It? 💀 You’ve Been Found Out. 📸 You Are Now Officially Part Of This Community’s Story The Curious Part 😂</div>
+    <div class="counts" aria-label="Followers and following">
+      <span><strong id="followers">30,000</strong> Followers</span>
+      <span class="count-divider"></span>
+      <span><strong>1</strong> Following</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Website categories">
+    <button class="tab" role="tab" aria-selected="true" data-tab="links">Links</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="product">Product</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="merchandise">Merchandise</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="information">Information</button>
+  </nav>
+  <div class="rule"></div>
+
+  <section class="panel active" id="links" role="tabpanel">
+    <div class="links" id="socialLinks"></div>
+  </section>
+  <section class="panel" id="product" role="tabpanel">
+    <div class="empty"><div class="empty-icon">✧</div><h2>Coming Soon</h2><p>Produk Pilihan Hpy Ghandhis Akan Di Tampilkan Di Sini</p></div>
+  </section>
+  <section class="panel" id="merchandise" role="tabpanel">
+    <div class="empty"><div class="empty-icon">◇</div><h2>Merchandise Soon</h2><p>Merchandise Resmi Hpy Ghandhis Akan Hadir Di Sini</p></div>
+  </section>
+  <section class="panel" id="information" role="tabpanel">
+    <div class="info-card"><h2>About Hpy Ghandhis</h2><p>Selamat Datang Di Halaman Resmi Hpy Ghandhis Dan Temukan Berbagai Tautan,Komonitas Dan Informasi Melalui Halaman Resmi Ini Dan Kami Ucapkan Selamat Datang Buat Kamu Tersayang 😘</p></div>
+  </section>
+
+  <footer>© Hpy Ghandhis</footer>
+</main>
+
+<div class="security-overlay" id="securityOverlay" role="dialog" aria-modal="true" aria-labelledby="securityTitle">
+  <div class="security-dialog">
+    <div class="security-symbol">🔐</div>
+    <h2 id="securityTitle">Security Notice</h2>
+    <p id="securityMessage">Beberapa fitur inspeksi dibatasi untuk menjaga pengalaman website Hpy Ghandhis.</p>
+    <button class="security-close" id="securityClose" type="button">Saya Mengerti</button>
   </div>
 </div>
 
-<div class="container">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="card">
-
-<div class="avatar">
-😎
-</div>
-
-<div class="title">
-Hpy Ghandhis Community
-</div>
-
-<div class="welcome">
-👊 Welcome Bro And Bestie 😎
-</div>
-
-<div class="bio">
-😎 Welcome To The Community
-<br>
-Most Handsome And Beautiful 😎
-</div>
-
-<button
-class="join-btn"
-onclick="openModal()">
-
-Join To Community Besties
-
-</button>
-
-<div class="divider"></div>
-
-<div class="stats">
-
-<div class="box">
-
-<div
-id="members"
-class="number">
-
-947,283
-
-</div>
-
-<div>
-👥 Members
-</div>
-
-</div>
-
-<div class="box">
-
-<div
-id="online"
-class="number">
-
-62,418
-
-</div>
-
-<div>
-
-<span class="dot"></span>
-
-Online
-
-</div>
-
-</div>
-
-</div>
-
-<div class="info-grid">
-
-<div class="info">
-
-<b>📈 Community Status</b>
-
-<div
-id="status"
-class="status">
-
-Very Active
-
-</div>
-
-</div>
-
-<div class="info">
-
-<b>🔥 Peak Today</b>
-
-<div id="peak">
-
-58,214
-
-</div>
-
-</div>
-
-<div class="info">
-
-<b>📅 Established</b>
-
-<div>
-2026
-</div>
-
-</div>
-
-<div class="info">
-
-<b>👀 Visitors</b>
-
-<div id="visitors">
-
-12,847
-
-</div>
-
-</div>
-
-<div class="info rank-card">
-
-<b>🏆 Community Rank</b>
-
-<div>
-#1 Community
-</div>
-
-</div>
-
-</div>
-
-<div class="footer">
-
-© 2026 Hpy Ghandhis Community
-
-</div>
-
-</div>
-
-</div>
-
-<div
-class="modal"
-id="modal">
-
-<div class="modal-box">
-
-<div class="lock">
-🔒
-</div>
-
-<h2>
-Hpy Ghandhis Community
-</h2>
-
-<div class="reject">
-
-🚫 YOU ARE REJECTED 🚫
-
-</div>
-
-<p>
-
-Server Locked By
-<br>
-Admins And Moderators
-
-</p>
-
-<div class="buttons">
-
-<button
-class="ok"
-onclick="closeModal()">
-
-OK
-
-</button>
-
-<button
-class="cancel"
-onclick="showMeme()">
-
-Still Join
-
-</button>
-
-</div>
-
-<div
-id="meme"
-class="meme">
-
-</div>
-
-</div>
-
-</div>
 <script>
+/* GANTI URL DI BAWAH INI DENGAN TAUTAN RESMI MILIKMU.
+   Biarkan string kosong jika tautan belum tersedia.
+   Followers di sini adalah simulasi lokal per browser, bukan sinkronisasi lintas perangkat. */
+const LINKS = [
+  {name:"Join To Community",key:"community",url:"https://hpyghandhisofficial.github.io/community",primary:true,icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg>'},
+  {name:"X",key:"x",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>'},
+  {name:"TikTok",key:"tiktok",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.1a6.9 6.9 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2.2h3.2c.2 2 1.8 3.6 4.2 3.8v3.2Z"/></svg>'},
+  {name:"Douyin",key:"douyin",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.1a6.9 6.9 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2.2h3.2c.2 2 1.8 3.6 4.2 3.8v3.2Z"/></svg>'},
+  {name:"Xiaohongshu",key:"xiaohongshu",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="M7 9h10M7 12h7M7 15h10"/></svg>'},
+  {name:"YouTube",key:"youtube",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.7 15.4V8.6l5.9 3.4-5.9 3.4Z"/></svg>'},
+  {name:"Pinterest",key:"pinterest",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.8 20.3c0-.8 0-1.8.2-2.7l1.4-5.9s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.8.9 1.8 2 0 1.2-.8 3-1.2 4.7-.4 1.4.7 2.5 2.1 2.5 2.5 0 4.4-2.7 4.4-6.6 0-3.4-2.4-5.8-5.9-5.8-4 0-6.4 3-6.4 6.2 0 1.2.5 2.6 1.1 3.3.1.2.2.4.1.7l-.4 1.5c-.1.5-.3.6-.8.4-1.8-.8-2.9-3.2-2.9-5.1 0-4.2 3-8.1 8.7-8.1 4.6 0 8.2 3.3 8.2 7.7 0 4.6-2.9 8.4-6.9 8.4-1.4 0-2.7-.8-3.1-1.7l-.9 3.4c-.3 1-.9 2-1.3 2.7A10.5 10.5 0 1 0 12 1.5Z"/></svg>'},
+  {name:"Facebook",key:"facebook",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.5c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.9v2.2H6.5V13h3.2v9h3.8Z"/></svg>'},
+  {name:"Instagram",key:"instagram",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>'},
+  {name:"Threads",key:"threads",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19.2 11.1c-.4-4.2-2.8-6.5-6.8-6.5-4.5 0-7.1 2.8-7.1 7.4 0 4.7 2.6 7.4 7 7.4 3.1 0 5.1-1.5 5.1-4 0-2-1.4-3.2-3.7-3.2-2 0-3.3.9-3.3 2.4 0 1.1.8 1.8 2 1.8 1.6 0 2.7-1.2 2.7-3.3 0-3.6-2.1-5.8-5.4-5.8"/></svg>'}
+];
 
-// =========================
-// COMMUNITY STATISTICS
-// =========================
-// Online count changes gradually while the hosted page is open and online.
-// A reload restores the last saved values instead of resetting the counters.
-// When the page is offline (or opened as a local file), every statistic stays
-// frozen. Members, Peak Today and Visitors do not automatically increase.
-const isHosted = ['http:', 'https:'].includes(window.location.protocol);
-const statElements = {
-  members: document.getElementById('members'),
-  online: document.getElementById('online'),
-  peak: document.getElementById('peak'),
-  visitors: document.getElementById('visitors')
-};
-
-const initialStats = {
-  members: 947283,
-  online: 62418,
-  peak: 68214,
-  visitors: 12847
-};
-const statsStorageKey = 'hpyGhandhisCommunityStatsV2';
-const formatNumber = value => Math.round(value).toLocaleString('en-US');
-
-let savedStats = null;
-if (isHosted) {
-  try {
-    const raw = localStorage.getItem(statsStorageKey);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && ['members', 'online', 'peak', 'visitors']
-        .every(key => Number.isFinite(parsed[key]))) {
-        savedStats = parsed;
-      }
-    }
-  } catch (_) {}
+const list = document.getElementById("socialLinks");
+const toast = document.getElementById("toast");
+let toastTimer;
+function notify(message){
+  toast.textContent=message;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);
 }
-
-let members = savedStats ? savedStats.members : initialStats.members;
-let online = savedStats ? savedStats.online : initialStats.online;
-let peakToday = savedStats ? savedStats.peak : initialStats.peak;
-let visitors = savedStats ? savedStats.visitors : initialStats.visitors;
-
-function saveStats() {
-  if (!isHosted) return;
-  try {
-    localStorage.setItem(statsStorageKey, JSON.stringify({
-      members, online, peak: peakToday, visitors
-    }));
-  } catch (_) {}
-}
-
-function isStatsOffline() {
-  // A downloaded HTML file (file://) is always treated as offline stats.
-  // Hosted pages use the browser's network status.
-  return window.location.protocol === 'file:' ||
-         !['http:', 'https:'].includes(window.location.protocol) ||
-         navigator.onLine === false;
-}
-
-function renderStats() {
-  const statsAreOffline = isStatsOffline();
-  const values = {
-    members: members,
-    online: online,
-    peak: peakToday,
-    visitors: visitors
-  };
-
-  Object.entries(statElements).forEach(([key, element]) => {
-    element.textContent = statsAreOffline ? 'OFFLINE' : formatNumber(values[key]);
-    element.classList.toggle('is-offline', statsAreOffline);
+LINKS.forEach(item=>{
+  const a=document.createElement("a");
+  a.className="social"+(item.primary?" primary":"");
+  a.href=item.url||"#";
+  a.innerHTML=`<span class="social-icon" aria-hidden="true">${item.icon}</span><span class="social-label">${item.name}</span><span class="arrow" aria-hidden="true">›</span>`;
+  a.addEventListener("pointermove",e=>{
+    const r=a.getBoundingClientRect();a.style.setProperty("--x",(e.clientX-r.left)+"px");a.style.setProperty("--y",(e.clientY-r.top)+"px");
   });
-}
-
-// Small changes only: usually 1–3 people per update, occasionally 4–6.
-// The direction is chosen randomly each time, with a soft lower/upper limit.
-let onlineTimer = null;
-
-function scheduleNextOnlineChange() {
-  if (!isHosted || isStatsOffline() || document.hidden) return;
-
-  const delay = 2200 + Math.floor(Math.random() * 4801);
-  onlineTimer = setTimeout(updateOnlineCount, delay);
-}
-
-function updateOnlineCount() {
-  onlineTimer = null;
-  if (!isHosted || isStatsOffline() || document.hidden) return;
-
-  const occasionalSmallStep = Math.random() < 0.12;
-  const step = occasionalSmallStep
-    ? 4 + Math.floor(Math.random() * 3)
-    : 1 + Math.floor(Math.random() * 3);
-
-  const direction = Math.random() < 0.5 ? -1 : 1;
-  const lowerLimit = 10000;
-  const upperLimit = 150000;
-
-  if ((direction < 0 && online > lowerLimit) ||
-      (direction > 0 && online < upperLimit)) {
-    online += direction * step;
-  }
-
-  online = Math.max(lowerLimit, Math.min(upperLimit, online));
-  if (online > peakToday) peakToday = online;
-
-  renderStats();
-  saveStats();
-  scheduleNextOnlineChange();
-}
-
-function pauseOnlineChanges() {
-  if (onlineTimer !== null) {
-    clearTimeout(onlineTimer);
-    onlineTimer = null;
-  }
-}
-
-function resumeOnlineChanges() {
-  pauseOnlineChanges();
-  scheduleNextOnlineChange();
-}
-
-window.addEventListener('offline', () => {
-  pauseOnlineChanges();
-  renderStats();
-});
-window.addEventListener('online', () => {
-  renderStats();
-  resumeOnlineChanges();
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) pauseOnlineChanges();
-  else resumeOnlineChanges();
+  a.addEventListener("click",e=>{
+    if(!item.url){e.preventDefault();notify("Tautan "+item.name+" belum ditambahkan.");return;}
+    if(!/^https?:\/\//i.test(item.url)){e.preventDefault();notify("Gunakan tautan lengkap yang diawali https://");return;}
+    a.target="_blank";a.rel="noopener noreferrer";
+  });
+  list.appendChild(a);
 });
 
-renderStats();
-saveStats();
-if (isHosted && !isStatsOffline() && !document.hidden) {
-  scheduleNextOnlineChange();
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t===tab)));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab.dataset.tab));
+  });
+});
+
+/* Counter bertahap lokal: +1 tiap 3–10 hari. Jadwal tersimpan agar reload tidak mengulang.
+   Data localStorage hanya berlaku pada browser/perangkat ini. */
+const STORAGE_KEY="hpy_ghandhis_followers_v1";
+const DAY=86400000;
+const now=Date.now();
+let state;
+try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){state=null}
+if(!state||!Number.isInteger(state.count)||state.count<30000||!Number.isFinite(state.nextAt)){
+  state={count:30000,nextAt:now+(3+Math.floor(Math.random()*8))*DAY};
 }
-setInterval(() => {
-  if (isStatsOffline()) {
-    pauseOnlineChanges();
-    renderStats();
-  } else {
-    renderStats();
-    if (!document.hidden && onlineTimer === null) scheduleNextOnlineChange();
+if(now>=state.nextAt){
+  const elapsedPeriods=Math.floor((now-state.nextAt)/(3*DAY))+1;
+  state.count+=elapsedPeriods;
+  state.nextAt=now+(3+Math.floor(Math.random()*8))*DAY;
+}
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}
+document.getElementById("followers").textContent=state.count.toLocaleString("en-US");
+
+/* Protection Mode:
+   - Menghalangi beberapa shortcut umum dan menu klik kanan.
+   - Memberi peringatan jika shortcut inspeksi terdeteksi.
+   - Deteksi ukuran jendela hanya heuristik dan bisa salah mendeteksi.
+   Ini bukan pengunci DevTools; source website tetap dapat diakses oleh pemilik browser. */
+(() => {
+  const overlay = document.getElementById("securityOverlay");
+  const message = document.getElementById("securityMessage");
+  const close = document.getElementById("securityClose");
+  let lastNotice = 0;
+  let resizeTimer;
+
+  function warn(text) {
+    const now = Date.now();
+    if (now - lastNotice < 1800) return;
+    lastNotice = now;
+    message.textContent = text;
+    overlay.classList.add("visible");
   }
-}, 3000);
+  function dismiss() { overlay.classList.remove("visible"); }
+  close.addEventListener("click", dismiss);
+  overlay.addEventListener("click", e => { if (e.target === overlay) dismiss(); });
+  document.addEventListener("keydown", e => {
+    const key = (e.key || "").toLowerCase();
+    const devtoolsShortcut =
+      key === "f12" ||
+      (e.ctrlKey && e.shiftKey && ["i","j","c"].includes(key)) ||
+      (e.metaKey && e.altKey && ["i","j","c"].includes(key));
+    const viewSource = (e.ctrlKey || e.metaKey) && key === "u";
+    const savePage = (e.ctrlKey || e.metaKey) && key === "s";
+    if (devtoolsShortcut) {
+      e.preventDefault();
+      warn("Shortcut Developer Tools terdeteksi. Mohon hormati perlindungan dan konten website Hpy Ghandhis.");
+    } else if (viewSource || savePage) {
+      e.preventDefault();
+      warn("Aksi tersebut dibatasi pada halaman ini. Terima kasih telah menghargai website Hpy Ghandhis.");
+    }
+  }, true);
+  document.addEventListener("contextmenu", e => {
+    e.preventDefault();
+    warn("Menu klik kanan dinonaktifkan pada website Hpy Ghandhis.");
+  }, true);
+  document.addEventListener("dragstart", e => {
+    if (e.target && (e.target.tagName === "IMG" || e.target.tagName === "SVG")) e.preventDefault();
+  }, true);
 
-// =========================
-// COMMUNITY STATUS
-// =========================
-
-function updateStatus(){
-
-const hour =
-new Date().getHours();
-
-let status =
-'Very Active';
-
-if(hour < 5){
-
-status =
-'Moderate Activity';
-
-}
-
-else if(hour < 11){
-
-status =
-'Growing Activity';
-
-}
-
-else if(hour < 15){
-
-status =
-'Peak Activity';
-
-}
-
-else if(hour < 19){
-
-status =
-'Active';
-
-}
-
-else{
-
-status =
-'Night Rush';
-
-}
-
-document
-.getElementById('status')
-.innerText =
-status;
-
-}
-
-updateStatus();
-
-// =========================
-// MODAL
-// =========================
-
-let joinCount = 0;
-
-
-function openModal(){
-
-joinCount++;
-
-document
-.getElementById('modal')
-.style.display='flex';
-
-if(joinCount === 5){
-
-document
-.getElementById('meme')
-.innerText =
-'🤨 Bro Is Still Trying?';
-
-}
-
-else if(joinCount === 10){
-
-document
-.getElementById('meme')
-.innerText =
-'🗿 The Server Is Still Locked';
-
-}
-
-else if(joinCount === 20){
-
-document
-.getElementById('meme')
-.innerText =
-'🏆 Achievement Unlocked: Professional Button Clicker';
-
-}
-
-}
-
-function closeModal(){
-
-document
-.getElementById('modal')
-.style.display='none';
-
-}
-
-function showMeme(){
-
-const memes=[
-
-'🤝 Your Request Has Been Ignored',
-
-'🗿 The Admins Said Nope',
-
-'🚪 Access Still Denied',
-
-'😎 Nice Attempt Bestie',
-
-'📨 Access Request Sent To Nobody',
-
-'🍕 Admins Are Busy Eating Pizza'
-
-];
-
-document
-.getElementById('meme')
-.innerText =
-
-memes[
-Math.floor(
-Math.random()*memes.length
-)
-];
-
-}
-
-// =========================
-// ONE-TIME iPHONE-STYLE TOAST
-// Appears 21 seconds after opening and stays visible for about 13 seconds.
-// The browser remembers that it has already appeared, so it will not repeat.
-(function setupOfflineOnlyToast() {
-  const toast = document.getElementById('downloadToast');
-  const shownKey = 'hpyGhandhisOfflineToastShownV2';
-  if (!toast) return;
-
-  let offlineToastTimer = null;
-  let hideToastTimer = null;
-
-  function hasAlreadyShown() {
-    try {
-      return localStorage.getItem(shownKey) === 'yes';
-    } catch (_) {
-      try {
-        return sessionStorage.getItem(shownKey) === 'yes';
-      } catch (_) {
-        return false;
+  // Heuristik opsional: hanya menampilkan peringatan, tidak mengunci atau mengalihkan halaman.
+  // DevTools yang docked dapat mengubah ukuran viewport; panel browser lain juga bisa memicu false positive.
+  function checkViewport() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const widthGap = Math.abs(window.outerWidth - window.innerWidth);
+      const heightGap = Math.abs(window.outerHeight - window.innerHeight);
+      if (widthGap > 280 || heightGap > 220) {
+        warn("Perubahan ukuran jendela terdeteksi. Jika kamu sedang menggunakan Developer Tools, harap gunakan website secara wajar.");
       }
-    }
+    }, 900);
   }
-
-  function markAsShown() {
-    try {
-      localStorage.setItem(shownKey, 'yes');
-    } catch (_) {
-      try {
-        sessionStorage.setItem(shownKey, 'yes');
-      } catch (_) {}
-    }
-  }
-
-  function isOfflineForToast() {
-    return window.location.protocol === 'file:' ||
-           !['http:', 'https:'].includes(window.location.protocol) ||
-           navigator.onLine === false;
-  }
-
-  function cancelPendingToast() {
-    if (offlineToastTimer !== null) {
-      clearTimeout(offlineToastTimer);
-      offlineToastTimer = null;
-    }
-    if (hideToastTimer !== null) {
-      clearTimeout(hideToastTimer);
-      hideToastTimer = null;
-    }
-    toast.classList.remove('show');
-  }
-
-  function scheduleOfflineToast() {
-    if (!isOfflineForToast() || hasAlreadyShown() || offlineToastTimer !== null) return;
-
-    // Show only after the page has remained offline for 21 seconds.
-    offlineToastTimer = window.setTimeout(() => {
-      offlineToastTimer = null;
-      if (!isOfflineForToast() || hasAlreadyShown()) return;
-
-      toast.classList.add('show');
-      markAsShown();
-
-      // Keep the notification visible for 13 seconds.
-      hideToastTimer = window.setTimeout(() => {
-        toast.classList.remove('show');
-        hideToastTimer = null;
-      }, 13000);
-    }, 21000);
-  }
-
-  function handleConnectionChange() {
-    if (isOfflineForToast()) {
-      scheduleOfflineToast();
-    } else {
-      cancelPendingToast();
-    }
-  }
-
-  window.addEventListener('offline', handleConnectionChange);
-  window.addEventListener('online', handleConnectionChange);
-
-  // A downloaded file is treated as offline immediately; hosted pages
-  // show this notification only after the browser reports an offline state.
-  handleConnectionChange();
+  window.addEventListener("resize", checkViewport, { passive: true });
 })();
 
-// =========================
-// NEW RECORD
-// =========================
-
-function showRecord(){
-
-const record =
-document.createElement('div');
-
-record.innerText =
-'🔥 NEW RECORD!';
-
-record.style.position =
-'fixed';
-
-record.style.top =
-'20px';
-
-record.style.left =
-'50%';
-
-record.style.transform =
-'translateX(-50%)';
-
-record.style.padding =
-'12px 20px';
-
-record.style.borderRadius =
-'15px';
-
-record.style.background =
-'#ff6600';
-
-record.style.color =
-'#fff';
-
-record.style.fontWeight =
-'bold';
-
-record.style.zIndex =
-'99999';
-
-document.body.appendChild(record);
-
-setTimeout(()=>{
-
-record.remove();
-
-},2500);
-
-}
-
 </script>
-
 </body>
 </html>
