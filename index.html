@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b16">
 <meta name="description" content="Hpy Ghandhis — personal links and information.">
-<title>Hpy Ghandhis — Bio Link</title>
+<title>Hpy Ghandhis | Official Bio Link</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playwrite+AU+QLD:wght@400;500&display=swap" rel="stylesheet">
@@ -161,6 +161,11 @@ LINKS.forEach(item=>{
   const a=document.createElement("a");
   a.className="social"+(item.primary?" primary":"");
   a.href=item.url||"#";
+  // Community selalu dibuka di tab baru, tanpa menggantikan halaman Bio Link.
+  if(item.key==="community"){
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+  }
   a.innerHTML=`<span class="social-icon" aria-hidden="true">${item.icon}</span><span class="social-label">${item.name}</span><span class="arrow" aria-hidden="true">›</span>`;
   a.addEventListener("pointermove",e=>{
     const r=a.getBoundingClientRect();a.style.setProperty("--x",(e.clientX-r.left)+"px");a.style.setProperty("--y",(e.clientY-r.top)+"px");
