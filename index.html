@@ -48,20 +48,24 @@ h1{font:500 clamp(27px,6vw,38px)/1.15 var(--script);position:relative;top:-1px;m
 .info-card{padding:23px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05);box-shadow:0 14px 34px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px)}
 .info-card h2{font:500 22px var(--script);margin:0 0 12px}.info-card p{margin:0;color:#c0c4d5;font-size:14px;line-height:1.85}
 footer{margin-top:29px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);text-align:center;color:#858ba4;font:400 13px var(--script)}
-.music-card{margin:0 0 22px;padding:16px;border:1px solid rgba(255,255,255,.88);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(245,248,251,.64));box-shadow:0 12px 30px rgba(92,112,135,.09),inset 0 1px rgba(255,255,255,.96);color:#35465a}
+.music-card{position:relative;margin:0 0 22px;padding:16px;border:1px solid rgba(255,255,255,.88);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(245,248,251,.64));box-shadow:0 12px 30px rgba(92,112,135,.09),inset 0 1px rgba(255,255,255,.96);color:#35465a}
 .music-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
 .music-note{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(145deg,#e4edf5,#eeebf6);box-shadow:inset 0 1px rgba(255,255,255,.95),0 4px 12px rgba(98,121,149,.1);font-size:18px}
 .music-copy{min-width:0;flex:1}
 .music-title{margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.1px}
 .music-hint{display:flex;align-items:flex-start;gap:5px;margin:0;color:#7b899a;font-size:11px;line-height:1.5}
 .music-info{display:inline-grid;place-items:center;width:14px;height:14px;flex:none;border:1px solid #9baabd;border-radius:50%;font-size:9px;font-weight:700;line-height:1}
-.music-player-wrap{width:100%;max-width:320px;margin:0 auto;overflow:hidden;border-radius:13px;background:#e6ebf1;box-shadow:0 5px 16px rgba(68,87,109,.12)}
-#yt-player{width:100%;aspect-ratio:16/9;min-height:135px}
-#yt-player iframe{display:block;width:100%;height:100%;border:0}
-.music-actions{display:flex;justify-content:center;gap:9px;margin-top:12px}
-.music-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 13px;border:1px solid rgba(255,255,255,.95);border-radius:12px;color:#40536a;background:linear-gradient(145deg,#f8fafc,#e8eef4);box-shadow:0 4px 12px rgba(85,106,130,.1),inset 0 1px white;font-size:12px;font-weight:600;cursor:pointer}
+.music-player-wrap{position:absolute;width:200px;height:200px;left:-10000px;top:0;overflow:hidden;opacity:0;pointer-events:none}
+#yt-player{width:200px;height:200px}
+#yt-player iframe{display:block;width:200px;height:200px;border:0}
+.music-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:0;padding-top:11px;border-top:1px solid rgba(255,255,255,.78)}
+.music-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border:1px solid rgba(255,255,255,.96);border-radius:50%;color:#65758a;background:linear-gradient(145deg,#fff,#edf2f8);box-shadow:0 4px 12px rgba(85,106,130,.12),inset 0 1px white;font-size:13px;font-weight:700;cursor:pointer}
 .music-btn:disabled{opacity:.55;cursor:wait}
-.music-status{margin:9px 0 0;text-align:center;color:#8a98a8;font-size:10px;line-height:1.5}
+.music-status{display:none}
+.music-now-playing{color:#8995a5;font-size:10px;font-weight:500;letter-spacing:.1px}
+.music-controls{display:flex;align-items:center;gap:8px}
+.music-btn svg{display:block;width:17px;height:17px;flex:none}
+.music-btn:focus-visible{outline:2px solid rgba(105,130,165,.65);outline-offset:3px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(20,24,43,.88);color:#f5f6ff;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(18px);transition:.25s;z-index:5;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:390px){.page{width:min(100% - 24px,560px);padding-top:38px}.tabs{gap:2px;padding:4px}.tab{padding:11px 2px}.social{min-height:58px}}
@@ -245,6 +249,112 @@ footer{color:#8a98a8}
 
 </style>
 
+
+<style id="soft-neon-security-colors">
+/* Palet soft neon hanya untuk warna pop-up keamanan. */
+.security-overlay{
+  background:rgba(13,18,34,.66);
+}
+.security-dialog{
+  border-color:rgba(151,224,255,.34);
+  background:linear-gradient(145deg,rgba(28,37,61,.97),rgba(35,31,60,.97));
+  box-shadow:0 24px 80px rgba(5,9,22,.38),0 0 26px rgba(112,205,255,.13),0 0 34px rgba(190,139,255,.10);
+}
+.security-dialog h2{color:#d9efff;text-shadow:0 0 10px rgba(120,211,255,.20)}
+.security-dialog p{color:#c1c9df}
+.security-close{
+  color:#e6f5ff;
+  border-color:rgba(148,218,255,.34);
+  background:linear-gradient(120deg,rgba(94,190,226,.22),rgba(166,127,224,.22));
+  box-shadow:0 0 14px rgba(111,202,255,.10),inset 0 1px rgba(255,255,255,.10);
+}
+</style>
+
+
+<style id="soft-neon-aesthetic-full-theme">
+/* Soft Neon Aesthetic: recolor the existing interface only; layout and behavior stay intact. */
+:root{
+  color-scheme:light;
+  --bg:#e7edf7;--glass:rgba(194,210,235,.48);--line:rgba(126,151,193,.30);
+  --muted:#687b9a;--white:#293b59;--blue:#83bfff;--violet:#b3a0ed;
+}
+body{
+  color:#293b59;
+  background:
+    radial-gradient(ellipse at 12% 9%,rgba(126,190,255,.38),transparent 38%),
+    radial-gradient(ellipse at 88% 17%,rgba(184,151,239,.32),transparent 35%),
+    radial-gradient(ellipse at 55% 100%,rgba(255,185,133,.16),transparent 42%),
+    linear-gradient(145deg,#e4ebf6 0%,#dce6f3 52%,#e9e4f4 100%);
+}
+body:before,body:after{opacity:.19;filter:blur(105px)}
+body:before{background:#66b8ff}body:after{background:#a98be9}
+.avatar{
+ background:linear-gradient(145deg,rgba(224,238,255,.76),rgba(190,207,235,.52));
+ border-color:rgba(159,198,241,.58);
+ box-shadow:0 12px 34px rgba(76,111,163,.14),0 0 22px rgba(102,183,255,.12),inset 0 1px rgba(255,255,255,.72);
+}
+h1{color:#304665;text-shadow:0 2px 15px rgba(99,166,236,.18)}
+.counts{color:#71829e}.counts strong{color:#2e4568}.count-divider{background:rgba(111,139,181,.30)}
+.tabs{
+ background:linear-gradient(120deg,rgba(187,209,239,.62),rgba(205,190,238,.48));
+ border-color:rgba(143,177,222,.52);
+ box-shadow:0 12px 30px rgba(75,104,154,.12),0 0 18px rgba(111,184,255,.08),inset 0 1px rgba(255,255,255,.65);
+}
+.tab{color:#647895}
+.tab[aria-selected=true]{
+ color:#2e4568;
+ background:linear-gradient(120deg,rgba(128,190,247,.45),rgba(181,157,235,.40),rgba(255,190,143,.18));
+ box-shadow:inset 0 0 0 1px rgba(126,177,232,.42),0 0 17px rgba(106,178,255,.16);
+}
+.rule{background:linear-gradient(90deg,transparent,rgba(111,183,246,.46),rgba(175,145,230,.42),rgba(244,174,125,.25),transparent)}
+.social{
+ color:#304665;border-color:rgba(137,171,218,.48);
+ background:linear-gradient(115deg,rgba(187,211,241,.66),rgba(199,190,233,.48));
+ box-shadow:0 8px 22px rgba(75,104,154,.12),0 0 14px rgba(104,178,245,.08),inset 0 1px rgba(255,255,255,.62);
+}
+.social:before{background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(105,184,255,.25),transparent 48%)}
+.social:hover{border-color:rgba(110,174,235,.72);box-shadow:0 12px 26px rgba(75,104,154,.16),0 0 19px rgba(105,184,255,.18),inset 0 1px rgba(255,255,255,.72)}
+.social.primary{
+ border-color:rgba(235,164,111,.58);
+ background:linear-gradient(110deg,rgba(130,190,244,.48),rgba(185,162,232,.42),rgba(246,181,132,.24));
+ box-shadow:0 10px 27px rgba(91,119,166,.14),0 0 16px rgba(244,173,119,.10),inset 0 1px rgba(255,255,255,.72);
+}
+.social-icon{color:#4e709d}.arrow{color:#7388a8}
+.empty,.info-card{
+ color:#344967;border-color:rgba(143,174,216,.48);
+ background:linear-gradient(145deg,rgba(190,211,239,.62),rgba(199,190,231,.44));
+ box-shadow:0 12px 30px rgba(75,104,154,.12),0 0 15px rgba(116,179,240,.08),inset 0 1px rgba(255,255,255,.68);
+}
+.empty p,.info-card p{color:#6d7f9b}footer{color:#7889a5;border-top-color:rgba(133,160,201,.28)}
+.music-card{color:#344967}
+.music-note{background:linear-gradient(145deg,rgba(137,194,244,.50),rgba(185,163,232,.48));box-shadow:inset 0 1px rgba(255,255,255,.72),0 4px 12px rgba(79,111,163,.12)}
+.music-actions{border-top-color:rgba(125,162,210,.40)}
+.music-now-playing{color:#6d7f9b}
+.music-btn{
+ color:#3e628f!important;border-color:rgba(123,174,226,.62)!important;
+ background:linear-gradient(145deg,rgba(157,207,249,.70),rgba(190,174,235,.60))!important;
+ box-shadow:0 4px 13px rgba(76,111,163,.14),0 0 12px rgba(101,181,248,.12),inset 0 1px rgba(255,255,255,.76)!important;
+}
+.music-btn:hover{border-color:rgba(239,165,112,.72)!important;box-shadow:0 5px 16px rgba(76,111,163,.16),0 0 16px rgba(245,173,119,.18)!important}
+.toast{color:#304665;background:rgba(205,218,239,.94);border-color:rgba(132,174,222,.55);box-shadow:0 10px 28px rgba(70,98,148,.17)}
+/* Right-click / security popup uses the same soft neon palette, with a muted orange accent. */
+.security-overlay{background:rgba(43,57,88,.42);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px)}
+.security-dialog{
+ color:#304665;border-color:rgba(126,190,245,.62);
+ background:linear-gradient(145deg,rgba(195,218,245,.97),rgba(207,194,237,.96));
+ box-shadow:0 22px 70px rgba(54,78,126,.24),0 0 25px rgba(105,183,248,.20),0 0 20px rgba(241,170,119,.10);
+}
+.security-symbol{filter:drop-shadow(0 0 9px rgba(242,165,106,.36))}
+.security-dialog h2{color:#304b70;text-shadow:0 0 10px rgba(111,183,244,.22)}
+.security-dialog p{color:#607493}
+.security-close{
+ color:#344967;border-color:rgba(232,161,111,.64);
+ background:linear-gradient(120deg,rgba(126,190,244,.62),rgba(177,158,230,.58),rgba(245,178,130,.38));
+ box-shadow:0 0 14px rgba(111,183,244,.15),0 0 12px rgba(242,169,117,.12),inset 0 1px rgba(255,255,255,.72);
+}
+.security-close:hover{border-color:rgba(231,148,91,.82);box-shadow:0 0 18px rgba(242,169,117,.22)}
+</style>
+
 </head>
 <body>
 <main class="page">
@@ -284,10 +394,13 @@ footer{color:#8a98a8}
         <p class="music-hint"><span class="music-info" aria-hidden="true">i</span><span>if the music doesn't play automatically, you can start by pressing the play icon</span></p>
       </div>
     </div>
-    <div class="music-player-wrap"><div id="yt-player" aria-label="YouTube music player"></div></div>
+    <div class="music-player-wrap" aria-hidden="true"><div id="yt-player"></div></div>
     <div class="music-actions">
-      <button class="music-btn" id="musicPlay" type="button" disabled>▶ Play</button>
-      <button class="music-btn" id="musicSound" type="button" disabled>♪ Unmute</button>
+      <span class="music-now-playing">musik sedang di putar sayangku 🥰</span>
+      <div class="music-controls">
+        <button class="music-btn" id="musicSound" type="button" disabled aria-label="Mute music" title="Mute music">♪</button>
+        <button class="music-btn" id="musicPlay" type="button" disabled aria-label="Pause music" title="Pause music">Ⅱ</button>
+      </div>
     </div>
     <p class="music-status" id="musicStatus" role="status" aria-live="polite">Loading music…</p>
   </section>
@@ -397,7 +510,7 @@ if(now>=state.nextAt){
 try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}
 document.getElementById("followers").textContent=state.count.toLocaleString("en-US");
 
-/* YouTube music player. Keep the original music UI and styles unchanged. */
+/* YouTube background audio. Compact controls match the supplied reference. */
 (() => {
   const videoId = "LTphVIore3A";
   const status = document.getElementById("musicStatus");
@@ -406,62 +519,55 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
   let player = null;
   let isReady = false;
   let isPlaying = false;
-  let isMuted = false; // Default preference: sound on.
+  let isMuted = false;
 
-  function setStatus(message) {
-    if (status) status.textContent = message;
-  }
-
+  function setStatus(message) { if (status) status.textContent = message; }
   function updateButtons() {
-    playButton.textContent = isPlaying ? "Ⅱ Pause" : "▶ Play";
-    soundButton.textContent = isMuted ? "♪ Unmute" : "◖ Mute";
+    playButton.textContent = isPlaying ? "Ⅱ" : "▶";
+    playButton.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
+    playButton.title = isPlaying ? "Pause music" : "Play music";
+    soundButton.innerHTML = isMuted
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    soundButton.setAttribute("aria-label", isMuted ? "Unmute music" : "Mute music");
+    soundButton.title = isMuted ? "Unmute music" : "Mute music";
     playButton.disabled = !isReady;
     soundButton.disabled = !isReady;
-    soundButton.setAttribute("aria-label", isMuted ? "Unmute music" : "Mute music");
   }
 
   window.onYouTubeIframeAPIReady = function () {
     try {
       player = new YT.Player("yt-player", {
-        width: "320",
-        height: "180",
-        videoId: videoId,
-        playerVars: {
-          autoplay: 1,
-          controls: 1,
-          playsinline: 1,
-          rel: 0,
-          modestbranding: 1
-        },
+        width: "200", height: "200", videoId,
+        playerVars: { autoplay: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, loop: 1, playlist: videoId },
         events: {
           onReady: function (event) {
             isReady = true;
             isMuted = false;
-            updateButtons();
-            // Request audible autoplay. Browsers may still block it until interaction.
             try {
               event.target.unMute();
               event.target.setVolume(70);
               event.target.playVideo();
               setStatus("Trying to play music with sound…");
             } catch (error) {
-              setStatus("Player ready. Press Play if autoplay was blocked.");
+              setStatus("Player ready. Press Play to start.");
             }
+            updateButtons();
           },
           onStateChange: function (event) {
             if (event.data === YT.PlayerState.PLAYING) {
               isPlaying = true;
               setStatus(isMuted ? "Music is playing (muted)." : "Music is playing.");
+            } else if (event.data === YT.PlayerState.ENDED) {
+              // Fallback loop: restart the same track if YouTube does not loop it itself.
+              isPlaying = true;
+              setStatus("Music is playing.");
+              try { player.seekTo(0, true); player.playVideo(); } catch (error) {}
             } else if (event.data === YT.PlayerState.PAUSED) {
               isPlaying = false;
               setStatus("Music paused.");
-            } else if (event.data === YT.PlayerState.ENDED) {
-              isPlaying = false;
-              setStatus("Music finished.");
             } else if (event.data === YT.PlayerState.BUFFERING) {
               setStatus("Buffering music…");
-            } else if (event.data === YT.PlayerState.CUED) {
-              setStatus("Music ready. Trying autoplay with sound…");
             }
             updateButtons();
           },
@@ -470,22 +576,15 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
             setStatus("Your browser blocked autoplay with sound. Press Play to start the music.");
             updateButtons();
           },
-          onError: function (event) {
+          onError: function () {
             isPlaying = false;
+            setStatus("Music could not be loaded. Please try again later.");
             updateButtons();
-            const messages = {
-              2: "Invalid YouTube video ID or parameter.",
-              5: "This video cannot be played in the HTML5 player.",
-              100: "Video not found or unavailable.",
-              101: "The owner does not allow this video to be embedded.",
-              150: "The owner does not allow this video to be embedded."
-            };
-            setStatus((messages[event.data] || "YouTube could not load this video.") + " Open it on YouTube instead.");
           }
         }
       });
     } catch (error) {
-      setStatus("YouTube player failed to initialize. Check your connection or open the track on YouTube.");
+      setStatus("Music player could not be loaded.");
     }
   };
 
@@ -494,12 +593,10 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
     if (isPlaying) {
       player.pauseVideo();
     } else {
-      // A direct click is the best opportunity for browsers to allow audible playback.
       player.unMute();
       player.setVolume(70);
       isMuted = false;
       player.playVideo();
-      setStatus("Starting music…");
     }
     updateButtons();
   });
@@ -510,28 +607,17 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
       player.unMute();
       player.setVolume(70);
       isMuted = false;
-      setStatus("Sound on.");
     } else {
       player.mute();
       isMuted = true;
-      setStatus("Music is muted.");
     }
     updateButtons();
+    setStatus(isMuted ? "Music muted." : "Music unmuted.");
   });
 
   const api = document.createElement("script");
   api.src = "https://www.youtube.com/iframe_api";
-  api.async = true;
-  api.onerror = function () {
-    setStatus("YouTube API could not load. Check your internet connection or browser settings.");
-  };
   document.head.appendChild(api);
-
-  window.setTimeout(function () {
-    if (!isReady && status.textContent === "Loading music…") {
-      setStatus("Still loading. If it stays this way, check YouTube access or try refreshing the page.");
-    }
-  }, 12000);
 })();
 /* Protection Mode:
    - Menghalangi beberapa shortcut umum dan menu klik kanan.
