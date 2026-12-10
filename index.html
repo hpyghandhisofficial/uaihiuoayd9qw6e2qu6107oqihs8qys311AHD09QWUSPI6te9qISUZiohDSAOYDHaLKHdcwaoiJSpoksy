@@ -184,6 +184,65 @@ footer{color:#8a98a8}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Compact music controls: keep the YouTube player invisible and show only the controls. */
+.music-card{
+  margin:0 0 16px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:inherit !important;
+}
+.music-head,.music-status{display:none !important}
+.music-player-wrap{
+  position:fixed !important;
+  left:-10000px !important;
+  top:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  max-width:1px !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+#yt-player{width:1px !important;height:1px !important;min-height:1px !important;aspect-ratio:auto !important}
+#yt-player iframe{width:1px !important;height:1px !important}
+.music-actions{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:11px !important;
+  margin:0 !important;
+}
+.music-btn{
+  position:relative !important;
+  isolation:isolate !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:61px !important;
+  padding:12px 14px !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  border-radius:17px !important;
+  color:#f4f5ff !important;
+  background:linear-gradient(115deg,rgba(255,255,255,.085),rgba(255,255,255,.035)) !important;
+  box-shadow:0 9px 25px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.09) !important;
+  backdrop-filter:blur(20px) !important;
+  -webkit-backdrop-filter:blur(20px) !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  cursor:pointer !important;
+}
+.music-btn:hover{border-color:rgba(173,190,255,.3) !important;box-shadow:0 14px 30px rgba(0,0,0,.24),0 0 22px rgba(91,141,255,.1),inset 0 1px rgba(255,255,255,.14) !important}
+.music-btn:active{transform:scale(.985) !important}
+.music-btn:disabled{opacity:.55 !important;cursor:wait !important}
+@media(max-width:390px){.music-btn{min-height:58px !important;padding:11px 10px !important}}
+
 </style>
 
 </head>
@@ -338,7 +397,7 @@ if(now>=state.nextAt){
 try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}
 document.getElementById("followers").textContent=state.count.toLocaleString("en-US");
 
-/* YouTube music player. Autoplay is attempted muted; browsers may require a user click for sound. */
+/* YouTube music player. Keep the original music UI and styles unchanged. */
 (() => {
   const videoId = "LTphVIore3A";
   const status = document.getElementById("musicStatus");
@@ -347,45 +406,80 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
   let player = null;
   let isReady = false;
   let isPlaying = false;
-  let isMuted = true;
+  let isMuted = false; // Default preference: sound on.
 
-  function setStatus(message) { status.textContent = message; }
+  function setStatus(message) {
+    if (status) status.textContent = message;
+  }
+
   function updateButtons() {
     playButton.textContent = isPlaying ? "Ⅱ Pause" : "▶ Play";
     soundButton.textContent = isMuted ? "♪ Unmute" : "◖ Mute";
     playButton.disabled = !isReady;
     soundButton.disabled = !isReady;
+    soundButton.setAttribute("aria-label", isMuted ? "Unmute music" : "Mute music");
   }
+
   window.onYouTubeIframeAPIReady = function () {
     try {
       player = new YT.Player("yt-player", {
-        width: "320", height: "180", videoId,
-        playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        width: "320",
+        height: "180",
+        videoId: videoId,
+        playerVars: {
+          autoplay: 1,
+          controls: 1,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1
+        },
         events: {
           onReady: function (event) {
             isReady = true;
-            try { event.target.mute(); isMuted = true; event.target.playVideo(); setStatus("Trying to start music muted…"); }
-            catch (error) { setStatus("Player siap. Tekan Play untuk memulai musik."); }
+            isMuted = false;
             updateButtons();
+            // Request audible autoplay. Browsers may still block it until interaction.
+            try {
+              event.target.unMute();
+              event.target.setVolume(70);
+              event.target.playVideo();
+              setStatus("Trying to play music with sound…");
+            } catch (error) {
+              setStatus("Player ready. Press Play if autoplay was blocked.");
+            }
           },
           onStateChange: function (event) {
             if (event.data === YT.PlayerState.PLAYING) {
               isPlaying = true;
-              setStatus(isMuted ? "Music is playing (muted). Tekan Unmute untuk mendengar suara." : "Music is playing.");
+              setStatus(isMuted ? "Music is playing (muted)." : "Music is playing.");
             } else if (event.data === YT.PlayerState.PAUSED) {
-              isPlaying = false; setStatus("Music paused.");
+              isPlaying = false;
+              setStatus("Music paused.");
             } else if (event.data === YT.PlayerState.ENDED) {
-              isPlaying = false; setStatus("Music finished.");
+              isPlaying = false;
+              setStatus("Music finished.");
             } else if (event.data === YT.PlayerState.BUFFERING) {
               setStatus("Buffering music…");
             } else if (event.data === YT.PlayerState.CUED) {
-              setStatus("Music ready. Press Play to start.");
+              setStatus("Music ready. Trying autoplay with sound…");
             }
             updateButtons();
           },
+          onAutoplayBlocked: function () {
+            isPlaying = false;
+            setStatus("Your browser blocked autoplay with sound. Press Play to start the music.");
+            updateButtons();
+          },
           onError: function (event) {
-            isPlaying = false; updateButtons();
-            const messages = {2:"Invalid YouTube video ID or parameter.",5:"This video cannot be played in the HTML5 player.",100:"Video not found or unavailable.",101:"The owner does not allow this video to be embedded.",150:"The owner does not allow this video to be embedded."};
+            isPlaying = false;
+            updateButtons();
+            const messages = {
+              2: "Invalid YouTube video ID or parameter.",
+              5: "This video cannot be played in the HTML5 player.",
+              100: "Video not found or unavailable.",
+              101: "The owner does not allow this video to be embedded.",
+              150: "The owner does not allow this video to be embedded."
+            };
             setStatus((messages[event.data] || "YouTube could not load this video.") + " Open it on YouTube instead.");
           }
         }
@@ -394,30 +488,51 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
       setStatus("YouTube player failed to initialize. Check your connection or open the track on YouTube.");
     }
   };
+
   playButton.addEventListener("click", function () {
     if (!isReady || !player) return;
-    if (isPlaying) { player.pauseVideo(); }
-    else { player.unMute(); isMuted = false; player.setVolume(70); player.playVideo(); setStatus("Starting music…"); }
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      // A direct click is the best opportunity for browsers to allow audible playback.
+      player.unMute();
+      player.setVolume(70);
+      isMuted = false;
+      player.playVideo();
+      setStatus("Starting music…");
+    }
     updateButtons();
   });
+
   soundButton.addEventListener("click", function () {
     if (!isReady || !player) return;
-    if (isMuted) { player.unMute(); player.setVolume(70); isMuted = false; if (!isPlaying) player.playVideo(); setStatus("Sound on."); }
-    else { player.mute(); isMuted = true; setStatus("Music is muted."); }
+    if (isMuted) {
+      player.unMute();
+      player.setVolume(70);
+      isMuted = false;
+      setStatus("Sound on.");
+    } else {
+      player.mute();
+      isMuted = true;
+      setStatus("Music is muted.");
+    }
     updateButtons();
   });
+
   const api = document.createElement("script");
   api.src = "https://www.youtube.com/iframe_api";
   api.async = true;
-  api.onerror = function () { setStatus("YouTube API could not load. Check your internet connection or browser settings."); };
+  api.onerror = function () {
+    setStatus("YouTube API could not load. Check your internet connection or browser settings.");
+  };
   document.head.appendChild(api);
+
   window.setTimeout(function () {
     if (!isReady && status.textContent === "Loading music…") {
       setStatus("Still loading. If it stays this way, check YouTube access or try refreshing the page.");
     }
   }, 12000);
 })();
-
 /* Protection Mode:
    - Menghalangi beberapa shortcut umum dan menu klik kanan.
    - Memberi peringatan jika shortcut inspeksi terdeteksi.
