@@ -550,6 +550,14 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
   let isMuted = false;
 
   function setStatus(message) { if (status) status.textContent = message; }
+  window.stopBackgroundMusic = function () {
+    if (player && isReady) {
+      try { player.pauseVideo(); } catch (error) {}
+    }
+    isPlaying = false;
+    setStatus("Music paused.");
+    updateButtons();
+  };
   function updateButtons() {
     playButton.textContent = isPlaying ? "Ⅱ" : "▶";
     playButton.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
@@ -571,6 +579,13 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
         events: {
           onReady: function (event) {
             isReady = true;
+            if (window.regionAccessDenied) {
+              try { event.target.pauseVideo(); } catch (error) {}
+              isPlaying = false;
+              setStatus("Music paused.");
+              updateButtons();
+              return;
+            }
             isMuted = false;
             try {
               event.target.unMute();
@@ -768,10 +783,10 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
 
 <div class="region-gate" id="regionGate" role="alertdialog" aria-modal="true" aria-labelledby="regionGateTitle">
   <div class="region-gate-card">
-    <div class="region-gate-symbol" aria-hidden="true">⟁</div>
-    <h2 id="regionGateTitle">⟟⋏⎐⏃⌰⟟⎅ ⌇⎅⟒ ⏃☊☊⟒⌇⌇</h2>
-    <p>⏁⊑⟒ ⌇⟒⏃⌰ ⍜⎎ ⏁⊑⟟⌇ ⍀⟒⏃⌰⋔ ⟟⌇ ⋏⍜⏁ ⏃⎐⏃⟟⌰⏃⏚⌰⟒ ⏁⍜ ⊬⍜⎍.<br>⏃☊☊⟒⌇⌇ ⌇⏁⏃⋏⎅⏃⍀⎅⌇ ⊑⏃⎐⟒ ⋏⍜⏁ ⏚⟒⟒⋏ ⋔⟒⏁.</p>
-    <span class="region-gate-code">⍀⟒⏁⎍⍀⋏ ⏁⍜ ⍜⍀⟟☌⟟⋏ ⌇⟒☊⏁⍜⍀</span>
+    <div class="region-gate-symbol" aria-hidden="true">✕</div>
+    <h2 id="regionGateTitle">Access Restricted</h2>
+    <p>This website is currently available to visitors in Indonesia only.<br>Please check your network connection and try again.</p>
+    <span class="region-gate-code">THANK YOU FOR YOUR UNDERSTANDING</span>
   </div>
 </div>
 
@@ -782,6 +797,7 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
   const gate = document.getElementById("regionGate");
   if (!gate) return;
 
+  window.regionAccessDenied = false;
   document.body.classList.add("region-checking");
 
   const controller = new AbortController();
@@ -801,6 +817,8 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
     const allowed = String(data && data.country_code || "").toUpperCase() === "ID";
     document.body.classList.remove("region-checking");
     if (!allowed) {
+      window.regionAccessDenied = true;
+      if (typeof window.stopBackgroundMusic === "function") window.stopBackgroundMusic();
       gate.classList.add("visible");
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
