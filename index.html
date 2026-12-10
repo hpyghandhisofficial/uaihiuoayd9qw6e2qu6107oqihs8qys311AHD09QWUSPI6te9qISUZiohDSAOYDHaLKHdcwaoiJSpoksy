@@ -99,6 +99,34 @@ img, svg { -webkit-user-drag: none; user-drag: none; }
   background: linear-gradient(120deg,rgba(79,123,235,.35),rgba(153,119,230,.22));
 }
 
+
+/* Regional access gate: alien-style notice, visually independent from the existing security popup. */
+body.region-checking .page { visibility: hidden; }
+.region-gate {
+  position: fixed; inset: 0; z-index: 1000000; display: none;
+  align-items: center; justify-content: center; padding: 22px;
+  background: rgba(8,12,28,.76);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+}
+.region-gate.visible { display: flex; }
+.region-gate-card {
+  width: min(100%, 410px); padding: 28px 24px; text-align: center;
+  border: 1px solid rgba(126,190,245,.5); border-radius: 24px;
+  color: #eaf0ff;
+  background: linear-gradient(145deg,rgba(31,45,82,.96),rgba(47,36,78,.96));
+  box-shadow: 0 24px 80px rgba(0,0,0,.38),0 0 28px rgba(91,141,255,.2),0 0 22px rgba(167,139,250,.16),0 0 18px rgba(245,164,105,.1);
+}
+.region-gate-symbol {
+  width: 58px; height: 58px; margin: 0 auto 16px; display: grid; place-items: center;
+  border-radius: 18px; font-size: 27px;
+  border: 1px solid rgba(245,174,125,.48);
+  background: linear-gradient(145deg,rgba(91,141,255,.24),rgba(167,139,250,.2),rgba(245,164,105,.13));
+  box-shadow: 0 0 20px rgba(91,141,255,.17),0 0 16px rgba(245,164,105,.1);
+}
+.region-gate-card h2 { margin: 0 0 12px; font-size: 19px; letter-spacing: .4px; color: #f1edff; }
+.region-gate-card p { margin: 0; color: #c4cce3; font-size: 13px; line-height: 1.8; }
+.region-gate-code { display: block; margin-top: 18px; color: #f2b98f; font-size: 10px; letter-spacing: 2px; }
+
 </style>
 
 <style id="calm-edition-theme">
@@ -737,5 +765,53 @@ document.getElementById("followers").textContent=state.count.toLocaleString("en-
 })();
 </script>
 
+
+<div class="region-gate" id="regionGate" role="alertdialog" aria-modal="true" aria-labelledby="regionGateTitle">
+  <div class="region-gate-card">
+    <div class="region-gate-symbol" aria-hidden="true">⟁</div>
+    <h2 id="regionGateTitle">⟟⋏⎐⏃⌰⟟⎅ ⌇⎅⟒ ⏃☊☊⟒⌇⌇</h2>
+    <p>⏁⊑⟒ ⌇⟒⏃⌰ ⍜⎎ ⏁⊑⟟⌇ ⍀⟒⏃⌰⋔ ⟟⌇ ⋏⍜⏁ ⏃⎐⏃⟟⌰⏃⏚⌰⟒ ⏁⍜ ⊬⍜⎍.<br>⏃☊☊⟒⌇⌇ ⌇⏁⏃⋏⎅⏃⍀⎅⌇ ⊑⏃⎐⟒ ⋏⍜⏁ ⏚⟒⟒⋏ ⋔⟒⏁.</p>
+    <span class="region-gate-code">⍀⟒⏁⎍⍀⋏ ⏁⍜ ⍜⍀⟟☌⟟⋏ ⌇⟒☊⏁⍜⍀</span>
+  </div>
+</div>
+
+<script>
+/* Country access check. Country code is used only for the allow/deny decision.
+   IP geolocation can be inaccurate and depends on the external lookup service. */
+(() => {
+  const gate = document.getElementById("regionGate");
+  if (!gate) return;
+
+  document.body.classList.add("region-checking");
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6500);
+
+  fetch("https://ipapi.co/json/", {
+    method: "GET",
+    mode: "cors",
+    cache: "no-store",
+    signal: controller.signal
+  })
+  .then(response => {
+    if (!response.ok) throw new Error("Location lookup unavailable");
+    return response.json();
+  })
+  .then(data => {
+    const allowed = String(data && data.country_code || "").toUpperCase() === "ID";
+    document.body.classList.remove("region-checking");
+    if (!allowed) {
+      gate.classList.add("visible");
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    }
+  })
+  .catch(() => {
+    /* If the lookup service is unavailable, do not accidentally lock out visitors. */
+    document.body.classList.remove("region-checking");
+  })
+  .finally(() => clearTimeout(timeout));
+})();
+</script>
 </body>
 </html>
