@@ -1,835 +1,1227 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#edf2f7">
-<meta name="description" content="Hpy Ghandhis — personal links and information.">
-<title>Hpy Ghandhis | Official Bio Link</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playwrite+AU+QLD:wght@400;500&display=swap" rel="stylesheet">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Hpy Ghandhis Community
+</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090b16;--glass:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--muted:#a5a9bd;--white:#f6f7ff;--blue:#5b8dff;--violet:#a78bfa;--script:"Playwrite AU QLD","Segoe Script",cursive;--sans:"DM Sans",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--white);background:radial-gradient(ellipse at 16% 8%,rgba(79,100,190,.22),transparent 35%),radial-gradient(ellipse at 85% 25%,rgba(126,74,178,.18),transparent 32%),linear-gradient(145deg,#0b0e1b,#111426 55%,#090b15);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;z-index:-1}
-body:before{background:#456cff;top:45%;left:-220px}body:after{background:#9b65e8;right:-220px;top:8%}
-button,a{font:inherit}
-.page{width:min(100% - 32px,560px);margin:0 auto;padding:54px 0 28px}
-.profile{text-align:center}
-.avatar{width:94px;height:94px;margin:0 auto 19px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 45px rgba(0,0,0,.28),0 0 34px rgba(91,141,255,.2),inset 0 1px rgba(255,255,255,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.name-row{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
-h1{font:500 clamp(27px,6vw,38px)/1.15 var(--script);position:relative;top:-1px;margin:0;letter-spacing:-1.4px;text-shadow:0 3px 24px rgba(145,157,255,.2)}
-.verified{position:relative;top:2px;width:23px;height:23px;flex:none;filter:drop-shadow(0 2px 7px rgba(224,174,65,.38));vertical-align:middle}
-.counts{display:flex;justify-content:center;align-items:center;gap:21px;margin:14px 0 25px;color:var(--muted);font-size:13px}
-.counts strong{color:#f4f5ff;font-size:15px;font-weight:700;margin-right:4px;font-variant-numeric:tabular-nums}
-.count-divider{height:23px;width:1px;background:rgba(255,255,255,.18)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.045);box-shadow:0 15px 40px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.tab{position:relative;min-width:0;border:0;border-radius:12px;padding:12px 4px;color:#aeb3c9;background:transparent;font-size:clamp(10px,2.6vw,12px);font-weight:600;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
-.tab[aria-selected=true]{color:#fff;background:linear-gradient(135deg,rgba(91,141,255,.28),rgba(167,139,250,.17));box-shadow:inset 0 0 0 1px rgba(165,184,255,.2),0 0 22px rgba(91,141,255,.12)}
-.rule{height:1px;margin:25px 2px 20px;background:linear-gradient(90deg,transparent,rgba(183,195,255,.24),rgba(160,140,255,.3),transparent)}
-.panel{display:none;animation:appear .35s ease both}.panel.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.links{display:grid;gap:11px}
-.social{--glow:91,141,255;position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:61px;padding:12px 17px;border:1px solid rgba(255,255,255,.13);border-radius:17px;text-decoration:none;color:#f4f5ff;background:linear-gradient(115deg,rgba(255,255,255,.085),rgba(255,255,255,.035));box-shadow:0 9px 25px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
-.social:before{content:"";position:absolute;z-index:-1;inset:-1px;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(var(--glow),.23),transparent 48%);opacity:0;transition:opacity .3s}
-.social:after{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:28%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);transition:left .55s ease}
-.social:hover{transform:translateY(-2px);border-color:rgba(173,190,255,.3);box-shadow:0 14px 30px rgba(0,0,0,.24),0 0 22px rgba(91,141,255,.1),inset 0 1px rgba(255,255,255,.14)}
-.social:hover:before,.social:active:before{opacity:1}.social:hover:after{left:115%}
-.social:active{transform:scale(.985);box-shadow:0 0 0 1px rgba(139,170,255,.25),0 0 27px rgba(91,141,255,.22)}
-.social.primary{border-color:rgba(111,153,255,.34);background:linear-gradient(110deg,rgba(73,116,230,.2),rgba(255,255,255,.045));box-shadow:0 12px 32px rgba(35,67,153,.18),inset 0 1px rgba(255,255,255,.16)}
-.social-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;color:#e9edff}
-.social-icon svg{width:23px;height:23px;display:block}
-.social-label{font-size:14px;font-weight:600;letter-spacing:.1px}
-.arrow{margin-left:auto;color:#9ca6c7;font-size:19px;transition:transform .2s}.social:hover .arrow{transform:translateX(3px);color:#fff}
-.empty{padding:30px 22px;text-align:center;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px)}
-.empty-icon{font-size:25px;margin-bottom:10px}.empty h2{font:500 22px var(--script);margin:0 0 8px}.empty p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-.info-card{padding:23px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05);box-shadow:0 14px 34px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(20px)}
-.info-card h2{font:500 22px var(--script);margin:0 0 12px}.info-card p{margin:0;color:#c0c4d5;font-size:14px;line-height:1.85}
-footer{margin-top:29px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);text-align:center;color:#858ba4;font:400 13px var(--script)}
-.music-card{position:relative;margin:0 0 22px;padding:16px;border:1px solid rgba(255,255,255,.88);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(245,248,251,.64));box-shadow:0 12px 30px rgba(92,112,135,.09),inset 0 1px rgba(255,255,255,.96);color:#35465a}
-.music-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
-.music-note{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(145deg,#e4edf5,#eeebf6);box-shadow:inset 0 1px rgba(255,255,255,.95),0 4px 12px rgba(98,121,149,.1);font-size:18px}
-.music-copy{min-width:0;flex:1}
-.music-title{margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.1px}
-.music-hint{display:flex;align-items:flex-start;gap:5px;margin:0;color:#7b899a;font-size:11px;line-height:1.5}
-.music-info{display:inline-grid;place-items:center;width:14px;height:14px;flex:none;border:1px solid #9baabd;border-radius:50%;font-size:9px;font-weight:700;line-height:1}
-.music-player-wrap{position:absolute;width:200px;height:200px;left:-10000px;top:0;overflow:hidden;opacity:0;pointer-events:none}
-#yt-player{width:200px;height:200px}
-#yt-player iframe{display:block;width:200px;height:200px;border:0}
-.music-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:0;padding-top:11px;border-top:1px solid rgba(255,255,255,.78)}
-.music-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border:1px solid rgba(255,255,255,.96);border-radius:50%;color:#65758a;background:linear-gradient(145deg,#fff,#edf2f8);box-shadow:0 4px 12px rgba(85,106,130,.12),inset 0 1px white;font-size:13px;font-weight:700;cursor:pointer}
-.music-btn:disabled{opacity:.55;cursor:wait}
-.music-status{display:none}
-.music-now-playing{color:#8995a5;font-size:10px;font-weight:500;letter-spacing:.1px}
-.music-controls{display:flex;align-items:center;gap:8px}
-.music-btn svg{display:block;width:17px;height:17px;flex:none}
-.music-btn:focus-visible{outline:2px solid rgba(105,130,165,.65);outline-offset:3px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(20,24,43,.88);color:#f5f6ff;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(18px);transition:.25s;z-index:5;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:390px){.page{width:min(100% - 24px,560px);padding-top:38px}.tabs{gap:2px;padding:4px}.tab{padding:11px 2px}.social{min-height:58px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* Protection Mode: UI deterrence only; browser developer tools cannot be locked by a webpage. */
-body, body *:not(input):not(textarea):not([contenteditable="true"]) {
-  -webkit-user-select: none;
-  user-select: none;
-}
-img, svg { -webkit-user-drag: none; user-drag: none; }
-.security-overlay {
-  position: fixed; inset: 0; z-index: 99999; display: none;
-  align-items: center; justify-content: center; padding: 22px;
-  background: rgba(5,7,17,.72); backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-.security-overlay.visible { display: flex; }
-.security-dialog {
-  width: min(100%, 390px); padding: 26px 23px; text-align: center;
-  border: 1px solid rgba(155,180,255,.28); border-radius: 22px;
-  background: linear-gradient(145deg,rgba(34,42,72,.96),rgba(15,18,34,.96));
-  box-shadow: 0 24px 80px rgba(0,0,0,.48),0 0 34px rgba(91,141,255,.15);
-}
-.security-symbol { font-size: 30px; margin-bottom: 12px; }
-.security-dialog h2 { margin: 0 0 10px; font: 500 22px var(--script); }
-.security-dialog p { margin: 0; color: #c0c6dc; font: 13px/1.7 var(--sans); }
-.security-close {
-  margin-top: 19px; padding: 10px 19px; border: 1px solid rgba(174,194,255,.3);
-  border-radius: 12px; color: white; font-weight: 600; cursor: pointer;
-  background: linear-gradient(120deg,rgba(79,123,235,.35),rgba(153,119,230,.22));
+*{
+margin:0;
+padding:0;
+nxa_4qvi-sizing:border-nxa_4qvi;
+font-family:'Segoe UI',sans-serif;
 }
 
-
-/* Regional access gate: alien-style notice, visually independent from the existing security popup. */
-body.region-checking .page { visibility: hidden; }
-.region-gate {
-  position: fixed; inset: 0; z-index: 1000000; display: none;
-  align-items: center; justify-content: center; padding: 22px;
-  background: rgba(8,12,28,.76);
-  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-}
-.region-gate.visible { display: flex; }
-.region-gate-card {
-  width: min(100%, 410px); padding: 28px 24px; text-align: center;
-  border: 1px solid rgba(126,190,245,.5); border-radius: 24px;
-  color: #eaf0ff;
-  background: linear-gradient(145deg,rgba(31,45,82,.96),rgba(47,36,78,.96));
-  box-shadow: 0 24px 80px rgba(0,0,0,.38),0 0 28px rgba(91,141,255,.2),0 0 22px rgba(167,139,250,.16),0 0 18px rgba(245,164,105,.1);
-}
-.region-gate-symbol {
-  width: 58px; height: 58px; margin: 0 auto 16px; display: grid; place-items: center;
-  border-radius: 18px; font-size: 27px;
-  border: 1px solid rgba(245,174,125,.48);
-  background: linear-gradient(145deg,rgba(91,141,255,.24),rgba(167,139,250,.2),rgba(245,164,105,.13));
-  box-shadow: 0 0 20px rgba(91,141,255,.17),0 0 16px rgba(245,164,105,.1);
-}
-.region-gate-card h2 { margin: 0 0 12px; font-size: 19px; letter-spacing: .4px; color: #f1edff; }
-.region-gate-card p { margin: 0; color: #c4cce3; font-size: 13px; line-height: 1.8; }
-.region-gate-code { display: block; margin-top: 18px; color: #f2b98f; font-size: 10px; letter-spacing: 2px; }
-
-</style>
-
-<style id="calm-edition-theme">
-:root{
-  color-scheme:light;
-  --bg:#edf2f7;
-  --glass:rgba(255,255,255,.58);
-  --line:rgba(126,148,172,.22);
-  --muted:#758397;
-  --white:#263447;
-  --blue:#8caecb;
-  --violet:#b8b4d5;
-}
+html,
 body{
-  color:#263447;
-  background:
-    radial-gradient(ellipse at 12% 8%,rgba(190,211,229,.58),transparent 38%),
-    radial-gradient(ellipse at 88% 18%,rgba(211,207,232,.42),transparent 34%),
-    linear-gradient(145deg,#f4f7fa 0%,#e9eff5 54%,#f3f1f7 100%);
-}
-body:before,body:after{opacity:.11;filter:blur(105px)}
-body:before{background:#9dbbd2}
-body:after{background:#c2bddb}
-.avatar{
-  background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(225,234,243,.56));
-  border-color:rgba(255,255,255,.9);
-  box-shadow:0 12px 34px rgba(89,111,137,.12),inset 0 1px rgba(255,255,255,.95);
-}
-h1{color:#34465b;text-shadow:0 2px 16px rgba(117,145,173,.12)}
-.counts{color:#78889a}
-.counts strong{color:#34465b}
-.count-divider{background:rgba(113,135,158,.22)}
-.tabs{
-  background:rgba(255,255,255,.48);
-  border-color:rgba(255,255,255,.88);
-  box-shadow:0 12px 30px rgba(90,112,137,.08),inset 0 1px rgba(255,255,255,.9);
-}
-.tab{color:#8290a1}
-.tab[aria-selected=true]{
-  color:#34465b;
-  background:linear-gradient(135deg,rgba(202,220,235,.85),rgba(224,220,239,.78));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 4px 14px rgba(113,139,165,.1);
-}
-.rule{background:linear-gradient(90deg,transparent,rgba(147,169,190,.3),rgba(180,174,208,.3),transparent)}
-.social{
-  color:#35465a;
-  border-color:rgba(255,255,255,.92);
-  background:linear-gradient(115deg,rgba(255,255,255,.82),rgba(245,248,251,.56));
-  box-shadow:0 8px 22px rgba(92,112,135,.09),inset 0 1px rgba(255,255,255,.98);
-}
-.social:before{background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(151,180,205,.18),transparent 48%)}
-.social:hover{
-  border-color:rgba(153,178,201,.48);
-  box-shadow:0 12px 26px rgba(92,112,135,.12),0 0 18px rgba(164,185,207,.1),inset 0 1px rgba(255,255,255,1);
-}
-.empty,.info-card{
-  color:#43546a;
-  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(245,248,251,.58));
-  border-color:rgba(255,255,255,.9);
-  box-shadow:0 12px 30px rgba(92,112,135,.08),inset 0 1px rgba(255,255,255,.95);
-}
-.empty p,.info-card p{color:#78889a}
-footer{color:#8a98a8}
-.security-overlay{
-  background:rgba(231,237,244,.78);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-}
-.security-card{
-  color:#35465a;
-  background:rgba(255,255,255,.94);
-  border-color:rgba(255,255,255,.96);
-  box-shadow:0 22px 70px rgba(70,91,116,.18);
-}
-.security-card p{color:#738297}
-.security-card button,.security-close{
-  color:#34465b;
-  background:linear-gradient(135deg,#dce8f1,#e9e6f3);
-  border-color:rgba(255,255,255,.95);
-}
-.toast{
-  color:#34465b;
-  background:rgba(255,255,255,.94);
-  border-color:rgba(255,255,255,.96);
-  box-shadow:0 10px 28px rgba(70,91,116,.14);
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+width:100%;
+overflow-x:hidden;
 }
 
-/* Compact music controls: keep the YouTube player invisible and show only the controls. */
-.music-card{
-  margin:0 0 16px !important;
-  padding:0 !important;
-  border:0 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
-  color:inherit !important;
-}
-.music-head,.music-status{display:none !important}
-.music-player-wrap{
-  position:fixed !important;
-  left:-10000px !important;
-  top:-10000px !important;
-  width:1px !important;
-  height:1px !important;
-  max-width:1px !important;
-  margin:0 !important;
-  overflow:hidden !important;
-  opacity:0 !important;
-  pointer-events:none !important;
-}
-#yt-player{width:1px !important;height:1px !important;min-height:1px !important;aspect-ratio:auto !important}
-#yt-player iframe{width:1px !important;height:1px !important}
-.music-actions{
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  gap:11px !important;
-  margin:0 !important;
-}
-.music-btn{
-  position:relative !important;
-  isolation:isolate !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:9px !important;
-  width:100% !important;
-  min-width:0 !important;
-  min-height:61px !important;
-  padding:12px 14px !important;
-  border:1px solid rgba(255,255,255,.13) !important;
-  border-radius:17px !important;
-  color:#f4f5ff !important;
-  background:linear-gradient(115deg,rgba(255,255,255,.085),rgba(255,255,255,.035)) !important;
-  box-shadow:0 9px 25px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.09) !important;
-  backdrop-filter:blur(20px) !important;
-  -webkit-backdrop-filter:blur(20px) !important;
-  font-size:14px !important;
-  font-weight:600 !important;
-  cursor:pointer !important;
-}
-.music-btn:hover{border-color:rgba(173,190,255,.3) !important;box-shadow:0 14px 30px rgba(0,0,0,.24),0 0 22px rgba(91,141,255,.1),inset 0 1px rgba(255,255,255,.14) !important}
-.music-btn:active{transform:scale(.985) !important}
-.music-btn:disabled{opacity:.55 !important;cursor:wait !important}
-@media(max-width:390px){.music-btn{min-height:58px !important;padding:11px 10px !important}}
-
-</style>
-
-
-<style id="soft-neon-security-colors">
-/* Palet soft neon hanya untuk warna pop-up keamanan. */
-.security-overlay{
-  background:rgba(13,18,34,.66);
-}
-.security-dialog{
-  border-color:rgba(151,224,255,.34);
-  background:linear-gradient(145deg,rgba(28,37,61,.97),rgba(35,31,60,.97));
-  box-shadow:0 24px 80px rgba(5,9,22,.38),0 0 26px rgba(112,205,255,.13),0 0 34px rgba(190,139,255,.10);
-}
-.security-dialog h2{color:#d9efff;text-shadow:0 0 10px rgba(120,211,255,.20)}
-.security-dialog p{color:#c1c9df}
-.security-close{
-  color:#e6f5ff;
-  border-color:rgba(148,218,255,.34);
-  background:linear-gradient(120deg,rgba(94,190,226,.22),rgba(166,127,224,.22));
-  box-shadow:0 0 14px rgba(111,202,255,.10),inset 0 1px rgba(255,255,255,.10);
-}
-</style>
-
-
-<style id="soft-neon-aesthetic-full-theme">
-/* Soft Neon Aesthetic: recolor the existing interface only; layout and behavior stay intact. */
-:root{
-  color-scheme:light;
-  --bg:#e7edf7;--glass:rgba(194,210,235,.48);--line:rgba(126,151,193,.30);
-  --muted:#687b9a;--white:#293b59;--blue:#83bfff;--violet:#b3a0ed;
-}
 body{
-  color:#293b59;
-  background:
-    radial-gradient(ellipse at 12% 9%,rgba(126,190,255,.38),transparent 38%),
-    radial-gradient(ellipse at 88% 17%,rgba(184,151,239,.32),transparent 35%),
-    radial-gradient(ellipse at 55% 100%,rgba(255,185,133,.16),transparent 42%),
-    linear-gradient(145deg,#e4ebf6 0%,#dce6f3 52%,#e9e4f4 100%);
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:12px;
+
+background:
+radial-gradient(circle at top left,#00c3ff55,transparent 35%),
+radial-gradient(circle at bottom right,#0099ff44,transparent 35%),
+#050816;
+
+color:white;
+
 }
-body:before,body:after{opacity:.19;filter:blur(105px)}
-body:before{background:#66b8ff}body:after{background:#a98be9}
-.avatar{
- background:linear-gradient(145deg,rgba(224,238,255,.76),rgba(190,207,235,.52));
- border-color:rgba(159,198,241,.58);
- box-shadow:0 12px 34px rgba(76,111,163,.14),0 0 22px rgba(102,183,255,.12),inset 0 1px rgba(255,255,255,.72);
+
+.qra_8vex{
+width:100%;
+max-width:700px;
+margin:auto;
 }
-h1{color:#304665;text-shadow:0 2px 15px rgba(99,166,236,.18)}
-.counts{color:#71829e}.counts strong{color:#2e4568}.count-divider{background:rgba(111,139,181,.30)}
-.tabs{
- background:linear-gradient(120deg,rgba(187,209,239,.62),rgba(205,190,238,.48));
- border-color:rgba(143,177,222,.52);
- box-shadow:0 12px 30px rgba(75,104,154,.12),0 0 18px rgba(111,184,255,.08),inset 0 1px rgba(255,255,255,.65);
+
+.zhu_4nqi{
+
+width:100%;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:
+blur(25px);
+
+-webkit-backdrop-filter:
+blur(25px);
+
+border:
+1px solid rgba(255,255,255,.1);
+
+border-radius:30px;
+
+padding:20px;
+
+overflow:hidden;
+
+text-align:center;
+
+nxa_4qvi-shadow:
+0 0 30px rgba(0,180,255,.15);
+
 }
-.tab{color:#647895}
-.tab[aria-selected=true]{
- color:#2e4568;
- background:linear-gradient(120deg,rgba(128,190,247,.45),rgba(181,157,235,.40),rgba(255,190,143,.18));
- box-shadow:inset 0 0 0 1px rgba(126,177,232,.42),0 0 17px rgba(106,178,255,.16);
+
+.vex_7mra{
+font-size:70px;
 }
-.rule{background:linear-gradient(90deg,transparent,rgba(111,183,246,.46),rgba(175,145,230,.42),rgba(244,174,125,.25),transparent)}
-.social{
- color:#304665;border-color:rgba(137,171,218,.48);
- background:linear-gradient(115deg,rgba(187,211,241,.66),rgba(199,190,233,.48));
- box-shadow:0 8px 22px rgba(75,104,154,.12),0 0 14px rgba(104,178,245,.08),inset 0 1px rgba(255,255,255,.62);
+
+.nqo_2zfi{
+
+font-size:2rem;
+
+font-weight:800;
+
+margin-top:10px;
+
+line-height:1.15;
+
 }
-.social:before{background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(105,184,255,.25),transparent 48%)}
-.social:hover{border-color:rgba(110,174,235,.72);box-shadow:0 12px 26px rgba(75,104,154,.16),0 0 19px rgba(105,184,255,.18),inset 0 1px rgba(255,255,255,.72)}
-.social.primary{
- border-color:rgba(235,164,111,.58);
- background:linear-gradient(110deg,rgba(130,190,244,.48),rgba(185,162,232,.42),rgba(246,181,132,.24));
- box-shadow:0 10px 27px rgba(91,119,166,.14),0 0 16px rgba(244,173,119,.10),inset 0 1px rgba(255,255,255,.72);
+
+.xem_9kru{
+
+margin-top:18px;
+
+font-size:1.4rem;
+
+font-weight:800;
+
+line-height:1.3;
+
 }
-.social-icon{color:#4e709d}.arrow{color:#7388a8}
-.empty,.info-card{
- color:#344967;border-color:rgba(143,174,216,.48);
- background:linear-gradient(145deg,rgba(190,211,239,.62),rgba(199,190,231,.44));
- box-shadow:0 12px 30px rgba(75,104,154,.12),0 0 15px rgba(116,179,240,.08),inset 0 1px rgba(255,255,255,.68);
+
+.jva_5qox{
+
+margin-top:10px;
+
+line-height:1.8;
+
+color:#d7f4ff;
+
+font-size:1rem;
+
 }
-.empty p,.info-card p{color:#6d7f9b}footer{color:#7889a5;border-top-color:rgba(133,160,201,.28)}
-.music-card{color:#344967}
-.music-note{background:linear-gradient(145deg,rgba(137,194,244,.50),rgba(185,163,232,.48));box-shadow:inset 0 1px rgba(255,255,255,.72),0 4px 12px rgba(79,111,163,.12)}
-.music-actions{border-top-color:rgba(125,162,210,.40)}
-.music-now-playing{color:#6d7f9b}
-.music-btn{
- color:#3e628f!important;border-color:rgba(123,174,226,.62)!important;
- background:linear-gradient(145deg,rgba(157,207,249,.70),rgba(190,174,235,.60))!important;
- box-shadow:0 4px 13px rgba(76,111,163,.14),0 0 12px rgba(101,181,248,.12),inset 0 1px rgba(255,255,255,.76)!important;
+
+.tzi_3vne{
+
+width:100%;
+
+margin-top:20px;
+
+padding:18px;
+
+border:none;
+
+border-radius:20px;
+
+background:#09111f;
+
+color:white;
+
+cursor:pointer;
+
+font-size:1rem;
+
+font-weight:700;
+
+position:relative;
+
+overflow:hidden;
+
+z-index:1;
+
 }
-.music-btn:hover{border-color:rgba(239,165,112,.72)!important;box-shadow:0 5px 16px rgba(76,111,163,.16),0 0 16px rgba(245,173,119,.18)!important}
-.toast{color:#304665;background:rgba(205,218,239,.94);border-color:rgba(132,174,222,.55);box-shadow:0 10px 28px rgba(70,98,148,.17)}
-/* Right-click / security popup uses the same soft neon palette, with a muted orange accent. */
-.security-overlay{background:rgba(43,57,88,.42);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px)}
-.security-dialog{
- color:#304665;border-color:rgba(126,190,245,.62);
- background:linear-gradient(145deg,rgba(195,218,245,.97),rgba(207,194,237,.96));
- box-shadow:0 22px 70px rgba(54,78,126,.24),0 0 25px rgba(105,183,248,.20),0 0 20px rgba(241,170,119,.10);
+
+.tzi_3vne::before{
+
+content:'';
+
+position:absolute;
+
+inset:-2px;
+
+border-radius:22px;
+
+z-index:-1;
+
+background:
+linear-gradient(
+90deg,
+#00ffff,
+#00aaff,
+#58dfff,
+#00ffff
+);
+
+background-size:300%;
+
+animation:borderMove 4s linear infinite;
+
 }
-.security-symbol{filter:drop-shadow(0 0 9px rgba(242,165,106,.36))}
-.security-dialog h2{color:#304b70;text-shadow:0 0 10px rgba(111,183,244,.22)}
-.security-dialog p{color:#607493}
-.security-close{
- color:#344967;border-color:rgba(232,161,111,.64);
- background:linear-gradient(120deg,rgba(126,190,244,.62),rgba(177,158,230,.58),rgba(245,178,130,.38));
- box-shadow:0 0 14px rgba(111,183,244,.15),0 0 12px rgba(242,169,117,.12),inset 0 1px rgba(255,255,255,.72);
+
+@keyframes borderMove{
+
+100%{
+background-position:300%;
 }
-.security-close:hover{border-color:rgba(231,148,91,.82);box-shadow:0 0 18px rgba(242,169,117,.22)}
+
+}
+
+.qom_6xra{
+
+height:1px;
+
+margin:22px 0;
+
+background:
+rgba(255,255,255,.1);
+
+}
+
+.vru_8jex{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:10px;
+
+}
+
+.nxa_4qvi{
+
+background:
+rgba(255,255,255,.06);
+
+padding:16px;
+
+border-radius:18px;
+
+}
+
+.zke_7mou{
+
+font-size:1.8rem;
+
+font-weight:800;
+
+}
+
+.zke_7mou.pqa_2xir{
+  font-size:1.05rem;
+  letter-spacing:.08em;
+  color:#ff8585;
+}
+
+.mzi_9vex.pqa_2xir{
+  background:#ff6262;
+  nxa_4qvi-shadow:0 0 10px #ff6262, 0 0 20px #ff6262;
+  animation:none;
+}
+
+.mzi_9vex{
+
+width:12px;
+height:12px;
+
+display:inline-block;
+
+border-radius:50%;
+
+background:#00ff66;
+
+nxa_4qvi-shadow:
+0 0 10px #00ff66,
+0 0 20px #00ff66;
+
+animation:blink 1.2s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+opacity:.35;
+transform:scale(.8);
+}
+
+}
+
+.xru_5qna{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:10px;
+
+margin-top:15px;
+
+}
+
+.kex_3zvo{
+
+background:
+rgba(255,255,255,.06);
+
+padding:16px;
+
+border-radius:18px;
+
+line-height:1.4;
+
+}
+
+.vqa_8mji{
+
+grid-column:span 2;
+
+}
+
+.nri_6xem{
+
+color:#6dff90;
+
+font-weight:bold;
+
+animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+opacity:.45;
+}
+
+}
+
+.qzi_4vra{
+
+margin-top:20px;
+
+font-size:.9rem;
+
+opacity:.8;
+
+}
+/* ⟊⟒⟟⟊ ⌁⟟⟒⟊ */
+
+.zri_6pax_modal{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+rgba(0,0,0,.82);
+
+justify-content:center;
+align-items:center;
+
+padding:20px;
+
+z-index:9999;
+
+}
+
+.jex_7nqo{
+
+width:100%;
+
+max-width:360px;
+
+background:
+rgba(16,24,40,.95);
+
+padding:25px;
+
+border-radius:24px;
+
+text-align:center;
+
+border:
+1px solid rgba(255,255,255,.08);
+
+}
+
+.mra_2vux{
+
+font-size:60px;
+
+margin-bottom:10px;
+
+}
+
+.zvo_9qki{
+
+margin:10px 0;
+
+font-weight:800;
+
+color:#ff7272;
+
+}
+
+.xna_5jre{
+
+display:flex;
+
+gap:10px;
+
+margin-top:15px;
+
+}
+
+.xna_5jre button{
+
+flex:1;
+
+padding:12px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:15px;
+
+}
+
+.vex_3qmi{
+
+background:#00aaff;
+
+color:white;
+
+}
+
+.qru_8zha{
+
+background:#222;
+
+color:white;
+
+}
+
+.kvu_9rta_meme{
+
+margin-top:12px;
+
+min-height:24px;
+
+font-weight:bold;
+
+color:#ffd36a;
+
+}
+
+
+/* ⟊⟒⟟⟊ ⌁⟟⟒⟊ */
+.xq_7vra{
+  position:fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left:50%;
+  width:min( calc(100% - 28px), 410px );
+  padding:14px 16px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:rgba(28,30,36,.88);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;
+  nxa_4qvi-shadow:0 12px 38px rgba(0,0,0,.38);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  backdrop-filter:blur(24px) saturate(1.5);
+  z-index:10000;
+  pointer-events:none;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-145%);
+  transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .35s ease;
+}
+.xq_7vra.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.nzh_4klo{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  background:linear-gradient(145deg,#363b49,#171b25);
+}
+.vra_8qem{min-width:0;flex:1;text-align:left}
+.qex_2nvu{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:4px;
+  font-size:12px;
+  color:#c7cbd4;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.zri_6pax{font-size:11px;color:#aeb4c0;font-weight:500}
+.kvu_9rta{font-size:14px;font-weight:800;line-height:1.3}
+.mox_3jfi{font-size:13px;line-height:1.45;color:#e2e5eb;margin-top:3px}
+@media(max-width:600px){
+  .xq_7vra{top:max(10px,env(safe-area-inset-top));padding:12px 14px;border-radius:19px}
+  .kvu_9rta{font-size:13px}
+  .mox_3jfi{font-size:12px}
+}
+
+/* ⟊⟒⟟⟊ ⌁⟟⟒⟊ */
+
+@media(max-width:600px){
+
+body{
+padding:10px;
+}
+
+.zhu_4nqi{
+padding:16px;
+border-radius:22px;
+}
+
+.vex_7mra{
+font-size:60px;
+}
+
+.nqo_2zfi{
+font-size:1.8rem;
+}
+
+.xem_9kru{
+font-size:1.15rem;
+}
+
+.jva_5qox{
+font-size:.95rem;
+line-height:1.6;
+}
+
+.zke_7mou{
+font-size:1.35rem;
+}
+
+.nxa_4qvi,
+.kex_3zvo{
+padding:14px;
+}
+
+.tzi_3vne{
+padding:16px;
+font-size:.95rem;
+}
+
+.vru_8jex,
+.xru_5qna{
+gap:8px;
+}
+
+.vqa_8mji{
+grid-column:span 2;
+}
+
+}
+
 </style>
+
+<style>
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{pointer-events:none;-webkit-user-drag:none}
+</style>
+<script>
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('paste',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ const k=e.key.toUpperCase();
+ if(k==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(k))||(e.ctrlKey&&['U','S','A','C','P'].includes(k))){
+  e.preventDefault();e.stopPropagation();
+ }
+});
+</script>
 
 </head>
+
 <body>
-<main class="page">
-  <header class="profile">
-    <div class="avatar" aria-label="Foto profil emoji sunglasses">😎</div>
-    <div class="name-row">
-      <h1>Hpy Ghandhis</h1>
-      <svg class="verified" viewBox="0 0 28 28" aria-label="Gold verified badge" role="img" title="Verified">
-        <defs>
-          <linearGradient id="goldBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset=".42" stop-color="#e7bd58"/><stop offset="1" stop-color="#a96d16"/></linearGradient>
-        </defs>
-        <path d="M14 1.2 17.1 3l3.6-.2 1.7 3.1 3.1 1.7-.2 3.6 1.8 2.8-1.8 3.1.2 3.6-3.1 1.7-1.7 3.1-3.6-.2L14 27l-3.1-1.8-3.6.2-1.7-3.1-3.1-1.7.2-3.6L.9 14l1.8-3.1-.2-3.6 3.1-1.7 1.7-3.1 3.6.2L14 1.2Z" fill="url(#goldBadge)" stroke="#f8df98" stroke-width=".7" stroke-linejoin="round"/>
-        <path d="M14 4.1 16.5 5.5l2.9-.1 1.3 2.5 2.5 1.3-.1 2.9 1.4 1.9-1.4 2.5.1 2.9-2.5 1.3-1.3 2.5-2.9-.1L14 24.5l-2.5-1.4-2.9.1-1.3-2.5-2.5-1.3.1-2.9L3.5 14l1.4-2.5-.1-2.9 2.5-1.3 1.3-2.5 2.9.1L14 4.1Z" fill="none" stroke="#fff2c5" stroke-opacity=".7" stroke-width=".65"/>
-        <path d="m8.8 14.1 3.2 3.1 7.1-7.2" fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+
+<div class="xq_7vra" id="downloadToast" role="nri_6xem" aria-live="polite">
+  <div class="nzh_4klo">📸</div>
+  <div class="vra_8qem">
+    <div class="qex_2nvu">
+      <span>HPY GHANDHIS COMMUNITY</span>
+      <span class="zri_6pax">now</span>
     </div>
-    <div class="counts" aria-label="Followers and following">
-      <span><strong id="followers">100,000</strong> Followers</span>
-      <span class="count-divider"></span>
-      <span><strong>1</strong> Following</span>
-    </div>
-  </header>
-
-  <nav class="tabs" role="tablist" aria-label="Website categories">
-    <button class="tab" role="tab" aria-selected="true" data-tab="links">Links</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="product">Product</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="merchandise">Merchandise</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="information">Information</button>
-  </nav>
-  <div class="rule"></div>
-
-  <section class="music-card" aria-label="Background music player">
-    <div class="music-head">
-      <div class="music-note" aria-hidden="true">♫</div>
-      <div class="music-copy">
-        <p class="music-title" id="musicTitle">music is playing.....</p>
-        <p class="music-hint"><span class="music-info" aria-hidden="true">i</span><span>if the music doesn't play automatically, you can start by pressing the play icon</span></p>
-      </div>
-    </div>
-    <div class="music-player-wrap" aria-hidden="true"><div id="yt-player"></div></div>
-    <div class="music-actions">
-      <span class="music-now-playing">musik sedang di putar sayangku 🥰</span>
-      <div class="music-controls">
-        <button class="music-btn" id="musicSound" type="button" disabled aria-label="Mute music" title="Mute music">♪</button>
-        <button class="music-btn" id="musicPlay" type="button" disabled aria-label="Pause music" title="Pause music">Ⅱ</button>
-      </div>
-    </div>
-    <p class="music-status" id="musicStatus" role="status" aria-live="polite">Loading music…</p>
-  </section>
-
-  <section class="panel active" id="links" role="tabpanel">
-    <div class="links" id="socialLinks"></div>
-  </section>
-  <section class="panel" id="product" role="tabpanel">
-    <div class="empty"><div class="empty-icon">✧</div><h2>Coming Soon</h2><p>Produk Pilihan Hpy Ghandhis Akan Di Tampilkan Di Sini</p></div>
-  </section>
-  <section class="panel" id="merchandise" role="tabpanel">
-    <div class="empty"><div class="empty-icon">◇</div><h2>Merchandise Soon</h2><p>Merchandise Resmi Hpy Ghandhis Akan Hadir Di Sini</p></div>
-  </section>
-  <section class="panel" id="information" role="tabpanel">
-    <div class="info-card"><h2>About Hpy Ghandhis</h2><p>Selamat Datang Di Halaman Resmi Hpy Ghandhis Dan Temukan Berbagai Tautan,Komonitas Dan Informasi Melalui Halaman Resmi Ini Dan Kami Ucapkan Selamat Datang Buat Kamu Tersayang 😘</p></div>
-  </section>
-
-  <footer>© Hpy Ghandhis</footer>
-</main>
-
-<div class="security-overlay" id="securityOverlay" role="dialog" aria-modal="true" aria-labelledby="securityTitle">
-  <div class="security-dialog">
-    <div class="security-symbol">🔐</div>
-    <h2 id="securityTitle">Security Notice</h2>
-    <p id="securityMessage">Beberapa fitur inspeksi dibatasi untuk menjaga pengalaman website Hpy Ghandhis.</p>
-    <button class="security-close" id="securityClose" type="button">Saya Mengerti</button>
+    <div class="kvu_9rta">Caught You Checking We Out 👀</div>
+    <div class="mox_3jfi">Bro Really Downloaded It? 💀 You’ve Been Found Out. 📸 You Are Now Officially Part Of This Community’s Story The Curious Part 😂</div>
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="qra_8vex">
 
+<div class="zhu_4nqi">
+
+<div class="vex_7mra">
+😎
+</div>
+
+<div class="nqo_2zfi">
+Hpy Ghandhis Community
+</div>
+
+<div class="xem_9kru">
+👊 Welcome Bro And Bestie 😎
+</div>
+
+<div class="jva_5qox">
+😎 Welcome To The Community
+<br>
+Most Handsome And Beautiful 😎
+</div>
+
+<button
+class="tzi_3vne"
+onclick="kex_3zvo_open()">
+
+Join To Community Besties
+
+</button>
+
+<div class="qom_6xra"></div>
+
+<div class="vru_8jex">
+
+<div class="nxa_4qvi">
+
+<div
+id="xq_7vra_members"
+class="zke_7mou">
+
+3,000,000
+
+</div>
+
+<div>
+👥 Members
+</div>
+
+</div>
+
+<div class="nxa_4qvi">
+
+<div
+id="nzh_4klo_online"
+class="zke_7mou">
+
+62,418
+
+</div>
+
+<div>
+
+<span class="mzi_9vex"></span>
+
+Online
+
+</div>
+
+</div>
+
+</div>
+
+<div class="xru_5qna">
+
+<div class="kex_3zvo">
+
+<b>📈 Community Status</b>
+
+<div
+id="nri_6xem"
+class="nri_6xem">
+
+Very Active
+
+</div>
+
+</div>
+
+<div class="kex_3zvo">
+
+<b>🔥 Peak Today</b>
+
+<div id="vra_8qem_peak">
+
+58,214
+
+</div>
+
+</div>
+
+<div class="kex_3zvo">
+
+<b>📅 Established</b>
+
+<div>
+2026
+</div>
+
+</div>
+
+<div class="kex_3zvo">
+
+<b>👀 Visitors</b>
+
+<div id="qex_2nvu_visitors">
+
+12,847
+
+</div>
+
+</div>
+
+<div class="kex_3zvo vqa_8mji">
+
+<b>🏆 Community Rank</b>
+
+<div>
+#1 Community
+</div>
+
+</div>
+
+</div>
+
+<div class="qzi_4vra">
+
+© 2026 Hpy Ghandhis Community
+
+</div>
+
+</div>
+
+</div>
+
+<div
+class="zri_6pax_modal"
+id="zri_6pax_modal">
+
+<div class="jex_7nqo">
+
+<div class="mra_2vux">
+🔒
+</div>
+
+<h2>
+Hpy Ghandhis Community
+</h2>
+
+<div class="zvo_9qki">
+
+🚫 YOU ARE REJECTED 🚫
+
+</div>
+
+<p>
+
+Server Locked By
+<br>
+Admins And Moderators
+
+</p>
+
+<div class="xna_5jre">
+
+<button
+class="vex_3qmi"
+onclick="vqa_8mji_close()">
+
+OK
+
+</button>
+
+<button
+class="qru_8zha"
+onclick="nri_6xem_msg()">
+
+Still Join
+
+</button>
+
+</div>
+
+<div
+id="kvu_9rta_meme"
+class="kvu_9rta_meme">
+
+</div>
+
+</div>
+
+</div>
 <script>
-/* GANTI URL DI BAWAH INI DENGAN TAUTAN RESMI MILIKMU.
-   Biarkan string kosong jika tautan belum tersedia.
-   Followers di sini adalah simulasi lokal per browser, bukan sinkronisasi lintas perangkat. */
-const LINKS = [
-  {name:"Join To Community",key:"community",url:"https://hpyghandhisofficial.github.io/community",primary:true,icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg>'},
-  {name:"X",key:"x",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>'},
-  {name:"TikTok",key:"tiktok",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.1a6.9 6.9 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2.2h3.2c.2 2 1.8 3.6 4.2 3.8v3.2Z"/></svg>'},
-  {name:"Douyin",key:"douyin",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.1a6.9 6.9 0 0 1-4.2-1.4v8.1a6.1 6.1 0 1 1-5.3-6v3.2a2.9 2.9 0 1 0 2.1 2.8V2.2h3.2c.2 2 1.8 3.6 4.2 3.8v3.2Z"/></svg>'},
-  {name:"Xiaohongshu",key:"xiaohongshu",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="M7 9h10M7 12h7M7 15h10"/></svg>'},
-  {name:"YouTube",key:"youtube",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.7 15.4V8.6l5.9 3.4-5.9 3.4Z"/></svg>'},
-  {name:"Pinterest",key:"pinterest",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.8 20.3c0-.8 0-1.8.2-2.7l1.4-5.9s-.4-.8-.4-2c0-1.9 1.1-3.3 2.5-3.3 1.2 0 1.8.9 1.8 2 0 1.2-.8 3-1.2 4.7-.4 1.4.7 2.5 2.1 2.5 2.5 0 4.4-2.7 4.4-6.6 0-3.4-2.4-5.8-5.9-5.8-4 0-6.4 3-6.4 6.2 0 1.2.5 2.6 1.1 3.3.1.2.2.4.1.7l-.4 1.5c-.1.5-.3.6-.8.4-1.8-.8-2.9-3.2-2.9-5.1 0-4.2 3-8.1 8.7-8.1 4.6 0 8.2 3.3 8.2 7.7 0 4.6-2.9 8.4-6.9 8.4-1.4 0-2.7-.8-3.1-1.7l-.9 3.4c-.3 1-.9 2-1.3 2.7A10.5 10.5 0 1 0 12 1.5Z"/></svg>'},
-  {name:"Facebook",key:"facebook",url:"",icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9V2.5c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.9v2.2H6.5V13h3.2v9h3.8Z"/></svg>'},
-  {name:"Instagram",key:"instagram",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>'},
-  {name:"Threads",key:"threads",url:"",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19.2 11.1c-.4-4.2-2.8-6.5-6.8-6.5-4.5 0-7.1 2.8-7.1 7.4 0 4.7 2.6 7.4 7 7.4 3.1 0 5.1-1.5 5.1-4 0-2-1.4-3.2-3.7-3.2-2 0-3.3.9-3.3 2.4 0 1.1.8 1.8 2 1.8 1.6 0 2.7-1.2 2.7-3.3 0-3.6-2.1-5.8-5.4-5.8"/></svg>'}
+
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+const xq_7vra_hosted = ['http:', 'https:'].includes(window.location.protocol);
+const nzh_4klo_nodes = {
+  members: document.getElementById('xq_7vra_members'),
+  online: document.getElementById('nzh_4klo_online'),
+  peak: document.getElementById('vra_8qem_peak'),
+  visitors: document.getElementById('qex_2nvu_visitors')
+};
+
+const qex_2nvu_store = 'hpyGhandhisAlienStatsV3';
+const zri_6pax_fmt = value => Math.round(value).toLocaleString('en-US');
+const xq_7vra_limits = {
+  onlineMin: 1000,
+  onlineMax: 9999,
+  peakMin: 100000,
+  peakMax: 3000000
+};
+
+// Local display simulation only; it does not measure real visitors.
+let nzh_4klo_online_value = 4200;
+let vra_8qem_peak_value = 100000;
+let qex_2nvu_visitors_value = 12847;
+let xq_7vra_timer = null;
+let zri_6pax_nextDelay = null;
+
+function jva_5qox_void() {
+  return window.location.protocol === 'file:' ||
+         !['http:', 'https:'].includes(window.location.protocol) ||
+         navigator.onLine === false;
+}
+
+function mox_3jfi_sync() {
+  if (!xq_7vra_hosted) return;
+  try {
+    localStorage.setItem(qex_2nvu_store, JSON.stringify({
+      online: nzh_4klo_online_value,
+      peak: vra_8qem_peak_value,
+      visitors: qex_2nvu_visitors_value
+    }));
+  } catch (_) {}
+}
+
+function tzi_3vne_draw() {
+  const offline = jva_5qox_void();
+  const values = {
+    members: 3000000,
+    online: nzh_4klo_online_value,
+    peak: vra_8qem_peak_value,
+    visitors: qex_2nvu_visitors_value
+  };
+  Object.entries(nzh_4klo_nodes).forEach(([key, element]) => {
+    if (!element) return;
+    element.textContent = offline ? 'OFFLINE' : zri_6pax_fmt(values[key]);
+    element.classList.toggle('pqa_2xir', offline);
+  });
+}
+
+function nxa_4qvi_step(current, min, max, maxStep, allowDown = true) {
+  const direction = allowDown && Math.random() < 0.35 ? -1 : 1;
+  const amount = 1 + Math.floor(Math.random() * maxStep);
+  return Math.max(min, Math.min(max, current + direction * amount));
+}
+
+function vru_8jex_wait() {
+  if (!xq_7vra_hosted || jva_5qox_void() || document.hidden) return;
+  const choices = [3 * 60 * 1000, 9 * 60 * 1000, 60 * 60 * 1000];
+  zri_6pax_nextDelay = choices[Math.floor(Math.random() * choices.length)];
+  xq_7vra_timer = window.setTimeout(nxa_4qvi_tick, zri_6pax_nextDelay);
+}
+
+function nxa_4qvi_tick() {
+  xq_7vra_timer = null;
+  if (!xq_7vra_hosted || jva_5qox_void() || document.hidden) return;
+
+  // Online changes in small steps and remains in the thousands.
+  nzh_4klo_online_value = nxa_4qvi_step(
+    nzh_4klo_online_value,
+    xq_7vra_limits.onlineMin,
+    xq_7vra_limits.onlineMax,
+    350,
+    true
+  );
+
+  // Peak Today can rise or occasionally dip, always within its configured range.
+  vra_8qem_peak_value = nxa_4qvi_step(
+    vra_8qem_peak_value,
+    xq_7vra_limits.peakMin,
+    xq_7vra_limits.peakMax,
+    5000,
+    true
+  );
+
+  tzi_3vne_draw();
+  mox_3jfi_sync();
+  vru_8jex_wait();
+}
+
+function zke_7mou_pause() {
+  if (xq_7vra_timer !== null) {
+    clearTimeout(xq_7vra_timer);
+    xq_7vra_timer = null;
+  }
+}
+
+function pqa_2xir_resume() {
+  zke_7mou_pause();
+  vru_8jex_wait();
+}
+
+try {
+  const raw = xq_7vra_hosted ? localStorage.getItem(qex_2nvu_store) : null;
+  const saved = raw ? JSON.parse(raw) : null;
+  if (saved && Number.isFinite(saved.online) && Number.isFinite(saved.peak)) {
+    nzh_4klo_online_value = Math.max(
+      xq_7vra_limits.onlineMin,
+      Math.min(xq_7vra_limits.onlineMax, saved.online)
+    );
+    vra_8qem_peak_value = Math.max(
+      xq_7vra_limits.peakMin,
+      Math.min(xq_7vra_limits.peakMax, saved.peak)
+    );
+    if (Number.isFinite(saved.visitors)) qex_2nvu_visitors_value = saved.visitors;
+  }
+} catch (_) {}
+
+window.addEventListener('offline', () => {
+  zke_7mou_pause();
+  tzi_3vne_draw();
+});
+window.addEventListener('online', () => {
+  tzi_3vne_draw();
+  pqa_2xir_resume();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) zke_7mou_pause();
+  else pqa_2xir_resume();
+});
+
+tzi_3vne_draw();
+mox_3jfi_sync();
+if (xq_7vra_hosted && !jva_5qox_void() && !document.hidden) vru_8jex_wait();
+
+function mzi_9vex_state(){
+
+const hour =
+new Date().getHours();
+
+let nri_6xem =
+'Very Active';
+
+if(hour < 5){
+
+nri_6xem =
+'Moderate Activity';
+
+}
+
+else if(hour < 11){
+
+nri_6xem =
+'Growing Activity';
+
+}
+
+else if(hour < 15){
+
+nri_6xem =
+'Peak Activity';
+
+}
+
+else if(hour < 19){
+
+nri_6xem =
+'Active';
+
+}
+
+else{
+
+nri_6xem =
+'Night Rush';
+
+}
+
+document
+.getElementById('nri_6xem')
+.innerText =
+nri_6xem;
+
+}
+
+mzi_9vex_state();
+
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+
+let xru_5qna_count = 0;
+
+
+function kex_3zvo_open(){
+
+xru_5qna_count++;
+
+document
+.getElementById('zri_6pax_modal')
+.style.display='flex';
+
+if(xru_5qna_count === 5){
+
+document
+.getElementById('kvu_9rta_meme')
+.innerText =
+'🤨 Bro Is Still Trying?';
+
+}
+
+else if(xru_5qna_count === 10){
+
+document
+.getElementById('kvu_9rta_meme')
+.innerText =
+'🗿 The Server Is Still Locked';
+
+}
+
+else if(xru_5qna_count === 20){
+
+document
+.getElementById('kvu_9rta_meme')
+.innerText =
+'🏆 Achievement Unlocked: Professional Button Clicker';
+
+}
+
+}
+
+function vqa_8mji_close(){
+
+document
+.getElementById('zri_6pax_modal')
+.style.display='none';
+
+}
+
+function nri_6xem_msg(){
+
+const memes=[
+
+'🤝 Your Request Has Been Ignored',
+
+'🗿 The Admins Said Nope',
+
+'🚪 Access Still Denied',
+
+'😎 Nice Attempt Bestie',
+
+'📨 Access Request Sent To Nobody',
+
+'🍕 Admins Are Busy Eating Pizza'
+
 ];
 
-const list = document.getElementById("socialLinks");
-const toast = document.getElementById("toast");
-let toastTimer;
-function notify(message){
-  toast.textContent=message;toast.classList.add("show");
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);
+document
+.getElementById('kvu_9rta_meme')
+.innerText =
+
+memes[
+Math.floor(
+Math.random()*memes.length
+)
+];
+
 }
-LINKS.forEach(item=>{
-  const a=document.createElement("a");
-  a.className="social"+(item.primary?" primary":"");
-  a.href=item.url||"#";
-  // Community selalu dibuka di tab baru, tanpa menggantikan halaman Bio Link.
-  if(item.key==="community"){
-    a.target="_blank";
-    a.rel="noopener noreferrer";
-  }
-  a.innerHTML=`<span class="social-icon" aria-hidden="true">${item.icon}</span><span class="social-label">${item.name}</span><span class="arrow" aria-hidden="true">›</span>`;
-  a.addEventListener("pointermove",e=>{
-    const r=a.getBoundingClientRect();a.style.setProperty("--x",(e.clientX-r.left)+"px");a.style.setProperty("--y",(e.clientY-r.top)+"px");
-  });
-  a.addEventListener("click",e=>{
-    if(!item.url){e.preventDefault();notify("Tautan "+item.name+" belum ditambahkan.");return;}
-    if(!/^https?:\/\//i.test(item.url)){e.preventDefault();notify("Gunakan tautan lengkap yang diawali https://");return;}
-    a.target="_blank";a.rel="noopener noreferrer";
-  });
-  list.appendChild(a);
-});
 
-document.querySelectorAll(".tab").forEach(tab=>{
-  tab.addEventListener("click",()=>{
-    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t===tab)));
-    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab.dataset.tab));
-  });
-});
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+(function jex_7nqo_toast() {
+  const toast = document.getElementById('downloadToast');
+  const shownKey = 'hpyGhandhisOfflineToastShownV2';
+  if (!toast) return;
 
-/* Counter bertahap lokal: mulai 100.000, +1 tiap 3–10 hari. Jadwal tersimpan agar reload tidak mengulang.
-   Data localStorage hanya berlaku pada browser/perangkat ini. */
-const STORAGE_KEY="hpy_ghandhis_followers_v2";
-const LEGACY_STORAGE_KEY="hpy_ghandhis_followers_v1";
-const DAY=86400000;
-const now=Date.now();
-let state;
-try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){state=null}
-if(!state||!Number.isInteger(state.count)||state.count<100000||!Number.isFinite(state.nextAt)){
-  // Migrasi dari versi 30.000: pertahankan pertumbuhan sebelumnya dan jadwal berikutnya.
-  let legacy=null;
-  try{legacy=JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY)||"null")}catch(e){legacy=null}
-  if(legacy&&Number.isInteger(legacy.count)&&legacy.count>=30000&&Number.isFinite(legacy.nextAt)){
-    state={count:100000+(legacy.count-30000),nextAt:legacy.nextAt};
-  }else{
-    state={count:100000,nextAt:now+(3+Math.floor(Math.random()*8))*DAY};
-  }
-}
-if(now>=state.nextAt){
-  const elapsedPeriods=Math.floor((now-state.nextAt)/(3*DAY))+1;
-  state.count+=elapsedPeriods;
-  state.nextAt=now+(3+Math.floor(Math.random()*8))*DAY;
-}
-try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}
-document.getElementById("followers").textContent=state.count.toLocaleString("en-US");
+  let offlineToastTimer = null;
+  let hideToastTimer = null;
 
-/* YouTube background audio. Compact controls match the supplied reference. */
-(() => {
-  const videoId = "LTphVIore3A";
-  const status = document.getElementById("musicStatus");
-  const playButton = document.getElementById("musicPlay");
-  const soundButton = document.getElementById("musicSound");
-  let player = null;
-  let isReady = false;
-  let isPlaying = false;
-  let isMuted = false;
-
-  function setStatus(message) { if (status) status.textContent = message; }
-  window.stopBackgroundMusic = function () {
-    if (player && isReady) {
-      try { player.pauseVideo(); } catch (error) {}
-    }
-    isPlaying = false;
-    setStatus("Music paused.");
-    updateButtons();
-  };
-  function updateButtons() {
-    playButton.textContent = isPlaying ? "Ⅱ" : "▶";
-    playButton.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
-    playButton.title = isPlaying ? "Pause music" : "Play music";
-    soundButton.innerHTML = isMuted
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-    soundButton.setAttribute("aria-label", isMuted ? "Unmute music" : "Mute music");
-    soundButton.title = isMuted ? "Unmute music" : "Mute music";
-    playButton.disabled = !isReady;
-    soundButton.disabled = !isReady;
-  }
-
-  window.onYouTubeIframeAPIReady = function () {
+  function hasAlreadyShown() {
     try {
-      player = new YT.Player("yt-player", {
-        width: "200", height: "200", videoId,
-        playerVars: { autoplay: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, loop: 1, playlist: videoId },
-        events: {
-          onReady: function (event) {
-            isReady = true;
-            if (window.regionAccessDenied) {
-              try { event.target.pauseVideo(); } catch (error) {}
-              isPlaying = false;
-              setStatus("Music paused.");
-              updateButtons();
-              return;
-            }
-            isMuted = false;
-            try {
-              event.target.unMute();
-              event.target.setVolume(70);
-              event.target.playVideo();
-              setStatus("Trying to play music with sound…");
-            } catch (error) {
-              setStatus("Player ready. Press Play to start.");
-            }
-            updateButtons();
-          },
-          onStateChange: function (event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              setStatus(isMuted ? "Music is playing (muted)." : "Music is playing.");
-            } else if (event.data === YT.PlayerState.ENDED) {
-              // Fallback loop: restart the same track if YouTube does not loop it itself.
-              isPlaying = true;
-              setStatus("Music is playing.");
-              try { player.seekTo(0, true); player.playVideo(); } catch (error) {}
-            } else if (event.data === YT.PlayerState.PAUSED) {
-              isPlaying = false;
-              setStatus("Music paused.");
-            } else if (event.data === YT.PlayerState.BUFFERING) {
-              setStatus("Buffering music…");
-            }
-            updateButtons();
-          },
-          onAutoplayBlocked: function () {
-            isPlaying = false;
-            setStatus("Your browser blocked autoplay with sound. Press Play to start the music.");
-            updateButtons();
-          },
-          onError: function () {
-            isPlaying = false;
-            setStatus("Music could not be loaded. Please try again later.");
-            updateButtons();
-          }
-        }
-      });
-    } catch (error) {
-      setStatus("Music player could not be loaded.");
-    }
-  };
-
-  playButton.addEventListener("click", function () {
-    if (!isReady || !player) return;
-    if (isPlaying) {
-      player.pauseVideo();
-    } else {
-      player.unMute();
-      player.setVolume(70);
-      isMuted = false;
-      player.playVideo();
-    }
-    updateButtons();
-  });
-
-  soundButton.addEventListener("click", function () {
-    if (!isReady || !player) return;
-    if (isMuted) {
-      player.unMute();
-      player.setVolume(70);
-      isMuted = false;
-    } else {
-      player.mute();
-      isMuted = true;
-    }
-    updateButtons();
-    setStatus(isMuted ? "Music muted." : "Music unmuted.");
-  });
-
-  const api = document.createElement("script");
-  api.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(api);
-})();
-/* Protection Mode:
-   - Menghalangi beberapa shortcut umum dan menu klik kanan.
-   - Memberi peringatan jika shortcut inspeksi terdeteksi.
-   - Deteksi ukuran jendela hanya heuristik dan bisa salah mendeteksi.
-   Ini bukan pengunci DevTools; source website tetap dapat diakses oleh pemilik browser. */
-(() => {
-  const overlay = document.getElementById("securityOverlay");
-  const message = document.getElementById("securityMessage");
-  const close = document.getElementById("securityClose");
-  let lastNotice = 0;
-  let resizeTimer;
-
-  function warn(text) {
-    const now = Date.now();
-    if (now - lastNotice < 1800) return;
-    lastNotice = now;
-    message.textContent = text;
-    overlay.classList.add("visible");
-  }
-  function dismiss() { overlay.classList.remove("visible"); }
-  close.addEventListener("click", dismiss);
-  overlay.addEventListener("click", e => { if (e.target === overlay) dismiss(); });
-  document.addEventListener("keydown", e => {
-    const key = (e.key || "").toLowerCase();
-    const devtoolsShortcut =
-      key === "f12" ||
-      (e.ctrlKey && e.shiftKey && ["i","j","c"].includes(key)) ||
-      (e.metaKey && e.altKey && ["i","j","c"].includes(key));
-    const viewSource = (e.ctrlKey || e.metaKey) && key === "u";
-    const savePage = (e.ctrlKey || e.metaKey) && key === "s";
-    if (devtoolsShortcut) {
-      e.preventDefault();
-      warn("Shortcut Developer Tools terdeteksi. Mohon hormati perlindungan dan konten website Hpy Ghandhis.");
-    } else if (viewSource || savePage) {
-      e.preventDefault();
-      warn("Aksi tersebut dibatasi pada halaman ini. Terima kasih telah menghargai website Hpy Ghandhis.");
-    }
-  }, true);
-  document.addEventListener("contextmenu", e => {
-    e.preventDefault();
-    warn("Menu klik kanan dinonaktifkan pada website Hpy Ghandhis.");
-  }, true);
-  document.addEventListener("dragstart", e => {
-    if (e.target && (e.target.tagName === "IMG" || e.target.tagName === "SVG")) e.preventDefault();
-  }, true);
-
-  // Heuristik opsional: hanya menampilkan peringatan, tidak mengunci atau mengalihkan halaman.
-  // DevTools yang docked dapat mengubah ukuran viewport; panel browser lain juga bisa memicu false positive.
-  function checkViewport() {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      const widthGap = Math.abs(window.outerWidth - window.innerWidth);
-      const heightGap = Math.abs(window.outerHeight - window.innerHeight);
-      if (widthGap > 280 || heightGap > 220) {
-        warn("Perubahan ukuran jendela terdeteksi. Jika kamu sedang menggunakan Developer Tools, harap gunakan website secara wajar.");
+      return localStorage.getItem(shownKey) === 'yes';
+    } catch (_) {
+      try {
+        return sessionStorage.getItem(shownKey) === 'yes';
+      } catch (_) {
+        return false;
       }
-    }, 900);
-  }
-  window.addEventListener("resize", checkViewport, { passive: true });
-})();
-
-/* Element integrity check:
-   Mendeteksi elemen penting yang hilang/disembunyikan oleh filter kosmetik.
-   Tidak mencoba menonaktifkan ekstensi atau memaksa elemen tampil kembali. */
-(() => {
-  const required = [
-    ["#followers", "angka followers"],
-    [".name-row", "nama dan lencana"],
-    [".tabs", "menu navigasi"],
-    ["#socialLinks", "daftar tautan"],
-    ["footer", "footer"]
-  ];
-  let noticeShown = false;
-  let checkQueued = false;
-
-  function checkImportantElements() {
-    checkQueued = false;
-    const missing = required.filter(([selector]) => {
-      const el = document.querySelector(selector);
-      if (!el) return true;
-      const style = getComputedStyle(el);
-      return style.display === "none" ||
-             style.visibility === "hidden" ||
-             el.getClientRects().length === 0;
-    });
-
-    if (missing.length && !noticeShown) {
-      noticeShown = true;
-      const toast = document.getElementById("toast");
-      if (toast) {
-        toast.textContent = "Sebagian elemen halaman tidak tampil. Periksa pengaturan pemblokir konten atau muat ulang halaman.";
-        toast.classList.add("show");
-        window.setTimeout(() => toast.classList.remove("show"), 5000);
-      }
-    } else if (!missing.length) {
-      noticeShown = false;
     }
   }
 
-  function queueCheck() {
-    if (checkQueued) return;
-    checkQueued = true;
-    window.setTimeout(checkImportantElements, 250);
+  function markAsShown() {
+    try {
+      localStorage.setItem(shownKey, 'yes');
+    } catch (_) {
+      try {
+        sessionStorage.setItem(shownKey, 'yes');
+      } catch (_) {}
+    }
   }
 
-  window.addEventListener("load", () => {
-    window.setTimeout(checkImportantElements, 700);
-    const observer = new MutationObserver(queueCheck);
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["class", "style", "hidden", "aria-hidden"]
-    });
-  }, { once: true });
+  function isOfflineForToast() {
+    return window.location.protocol === 'file:' ||
+           !['http:', 'https:'].includes(window.location.protocol) ||
+           navigator.onLine === false;
+  }
+
+  function cancelPendingToast() {
+    if (offlineToastTimer !== null) {
+      clearTimeout(offlineToastTimer);
+      offlineToastTimer = null;
+    }
+    if (hideToastTimer !== null) {
+      clearTimeout(hideToastTimer);
+      hideToastTimer = null;
+    }
+    toast.classList.remove('show');
+  }
+
+  function scheduleOfflineToast() {
+    if (!isOfflineForToast() || hasAlreadyShown() || offlineToastTimer !== null) return;
+
+    // ⟊⟒⟟⟊ ⌁⟟⟒⟊
+    offlineToastTimer = window.setTimeout(() => {
+      offlineToastTimer = null;
+      if (!isOfflineForToast() || hasAlreadyShown()) return;
+
+      toast.classList.add('show');
+      markAsShown();
+
+      // ⟊⟒⟟⟊ ⌁⟟⟒⟊
+      hideToastTimer = window.setTimeout(() => {
+        toast.classList.remove('show');
+        hideToastTimer = null;
+      }, 13000);
+    }, 21000);
+  }
+
+  function handleConnectionChange() {
+    if (isOfflineForToast()) {
+      scheduleOfflineToast();
+    } else {
+      cancelPendingToast();
+    }
+  }
+
+  window.addEventListener('offline', handleConnectionChange);
+  window.addEventListener('nzh_4klo_online', handleConnectionChange);
+
+  // ⟊⟒⟟⟊ ⌁⟟⟒⟊
+  // ⟊⟒⟟⟊ ⌁⟟⟒⟊
+  handleConnectionChange();
 })();
+
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+// ⟊⟒⟟⟊ ⌁⟟⟒⟊
+
+function qzi_4vra_record(){
+
+const record =
+document.createElement('div');
+
+record.innerText =
+'🔥 NEW RECORD!';
+
+record.style.position =
+'fixed';
+
+record.style.top =
+'20px';
+
+record.style.left =
+'50%';
+
+record.style.transform =
+'translateX(-50%)';
+
+record.style.padding =
+'12px 20px';
+
+record.style.borderRadius =
+'15px';
+
+record.style.background =
+'#ff6600';
+
+record.style.color =
+'#fff';
+
+record.style.fontWeight =
+'bold';
+
+record.style.zIndex =
+'99999';
+
+document.body.appendChild(record);
+
+setTimeout(()=>{
+
+record.remove();
+
+},2500);
+
+}
+
 </script>
 
-
-<div class="region-gate" id="regionGate" role="alertdialog" aria-modal="true" aria-labelledby="regionGateTitle">
-  <div class="region-gate-card">
-    <div class="region-gate-symbol" aria-hidden="true">✕</div>
-    <h2 id="regionGateTitle">Access Restricted</h2>
-    <p>This website is currently available to visitors in Indonesia only.<br>Please check your network connection and try again.</p>
-    <span class="region-gate-code">THANK YOU FOR YOUR UNDERSTANDING</span>
-  </div>
-</div>
-
-<script>
-/* Country access check. Country code is used only for the allow/deny decision.
-   IP geolocation can be inaccurate and depends on the external lookup service. */
-(() => {
-  const gate = document.getElementById("regionGate");
-  if (!gate) return;
-
-  window.regionAccessDenied = false;
-  document.body.classList.add("region-checking");
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 6500);
-
-  fetch("https://ipapi.co/json/", {
-    method: "GET",
-    mode: "cors",
-    cache: "no-store",
-    signal: controller.signal
-  })
-  .then(response => {
-    if (!response.ok) throw new Error("Location lookup unavailable");
-    return response.json();
-  })
-  .then(data => {
-    const allowed = String(data && data.country_code || "").toUpperCase() === "ID";
-    document.body.classList.remove("region-checking");
-    if (!allowed) {
-      window.regionAccessDenied = true;
-      if (typeof window.stopBackgroundMusic === "function") window.stopBackgroundMusic();
-      gate.classList.add("visible");
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-    }
-  })
-  .catch(() => {
-    /* If the lookup service is unavailable, do not accidentally lock out visitors. */
-    document.body.classList.remove("region-checking");
-  })
-  .finally(() => clearTimeout(timeout));
-})();
-</script>
 </body>
 </html>
